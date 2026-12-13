@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinbridge"
+version = "0.1.0"
+description = "MCU software-hardware co-verification, canvas annotation, and PCB DRC rule automation Agent/Skill for EasyEDA Pro (.eprj3 + CLI)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+pinbridge = "pinbridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pinbridge*"]
