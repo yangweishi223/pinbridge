@@ -1,0 +1,11 @@
+{
+  "name": "MSPM0_MotorCtrl",
+  "format": "eprj3",
+  "version": "1.0",
+  "schematics": [
+    "sch/MotorMain/Main.esch2"
+  ],
+  "pcbs": [
+    "pcb/MotorMain.epcb2"
+  ]
+}

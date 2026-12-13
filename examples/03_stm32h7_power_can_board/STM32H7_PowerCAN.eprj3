@@ -1,0 +1,11 @@
+{
+  "name": "STM32H7_PowerCAN",
+  "format": "eprj3",
+  "version": "1.0",
+  "schematics": [
+    "sch/PowerCAN/Core.esch2"
+  ],
+  "pcbs": [
+    "pcb/PowerCAN.epcb2"
+  ]
+}

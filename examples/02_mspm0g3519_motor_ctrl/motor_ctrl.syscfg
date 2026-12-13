@@ -1,0 +1,40 @@
+/**
+ * These arguments were used when this file was generated.
+ * @cliArgs --device "MSPM0G3519" --package "LQFP-100(PZ)" --part "Default"
+ */
+const PWM   = scripting.addModule("/ti/driverlib/PWM", {}, false);
+const PWM1  = PWM.addInstance();
+const UART  = scripting.addModule("/ti/driverlib/UART", {}, false);
+const UART1 = UART.addInstance();
+const MCAN  = scripting.addModule("/ti/driverlib/MCAN", {}, false);
+const MCAN1 = MCAN.addInstance();
+const ADC12 = scripting.addModule("/ti/driverlib/ADC12", {}, false);
+const ADC1  = ADC12.addInstance();
+const GPIO  = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const GPIO1 = GPIO.addInstance();
+
+PWM1.$name = "PWM_MOTOR";
+PWM1.peripheral.$assign = "TIMA0";
+PWM1.peripheral.ccp0Pin.$assign = "PA8";
+PWM1.peripheral.ccp1Pin.$assign = "PA9";
+
+UART1.$name = "UART_DEBUG";
+UART1.peripheral.$assign = "UART0";
+UART1.peripheral.txPin.$assign = "PA10";
+UART1.peripheral.rxPin.$assign = "PA11";
+
+MCAN1.$name = "CAN_BUS";
+MCAN1.peripheral.$assign = "CANFD0";
+MCAN1.peripheral.txPin.$assign = "PA12";
+MCAN1.peripheral.rxPin.$assign = "PA13";
+
+ADC1.$name = "ADC_CURR";
+ADC1.peripheral.$assign = "ADC0";
+ADC1.peripheral.adcPin0.$assign = "PA27";
+
+GPIO1.$name = "GPIO_CTRL";
+GPIO1.associatedPins[0].$name = "KEY_START";
+GPIO1.associatedPins[0].assignedPort = "PORTB";
+GPIO1.associatedPins[0].assignedPin = "12";
+GPIO1.associatedPins[1].$name = "LED_RUN";
+GPIO1.associatedPins[1].pin.$assign = "PB14";

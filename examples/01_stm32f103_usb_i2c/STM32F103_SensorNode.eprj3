@@ -1,0 +1,11 @@
+{
+  "name": "STM32F103_SensorNode",
+  "format": "eprj3",
+  "version": "1.0",
+  "schematics": [
+    "sch/Main/Sheet1.esch2"
+  ],
+  "pcbs": [
+    "pcb/Main.epcb2"
+  ]
+}

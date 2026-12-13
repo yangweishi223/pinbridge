@@ -1,0 +1,27 @@
+#MicroXplorer Configuration settings - do not modify
+Mcu.Family=STM32F1
+Mcu.Name=STM32F103C(8-B)Tx
+Mcu.Package=LQFP48
+Mcu.UserName=STM32F103C8T6
+PA0.Signal=ADC1_IN0
+PA0.GPIO_Label=ADC_TEMP
+PA5.Signal=SPI1_SCK
+PA5.GPIO_Label=SPI1_SCK
+PA9.Mode=Asynchronous
+PA9.Signal=USART1_TX
+PA9.GPIO_Label=UART1_TX
+PA10.Mode=Asynchronous
+PA10.Signal=USART1_RX
+PA10.GPIO_Label=UART1_RX
+PA11.Signal=USB_DM
+PA11.GPIO_Label=USB_DM
+PA12.Signal=USB_DP
+PA12.GPIO_Label=USB_DP
+PA13.Signal=SYS_JTMS-SWDIO
+PA13.GPIO_Label=SWDIO
+PA14.Signal=SYS_JTCK-SWCLK
+PA14.GPIO_Label=SWCLK
+PB6.Signal=I2C1_SCL
+PB6.GPIO_Label=I2C1_SCL
+PB7.Signal=I2C1_SDA
+PB7.GPIO_Label=I2C1_SDA
