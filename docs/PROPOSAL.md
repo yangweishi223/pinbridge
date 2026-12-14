@@ -6,7 +6,7 @@
 - **参赛赛道**：AI Agent 赛道（重点推荐）
 - **项目名称**：PinBridge —— 面向 MCU 开发的软硬件协同闭环与 PCB 规则自动化 Agent
 - **开源协议**：MIT
-- **GitHub 公开仓库**：`https://github.com/<你的GitHub用户名>/pinbridge`（创建公开仓库后替换为实际链接）
+- **GitHub 公开仓库**：`https://github.com/yangweishi223/pinbridge`
 - **核心接入底座**：嘉立创EDA专业版 `v4.1.70+`（实测 `v4.1.128`）内置 CLI（`lceda-pro`）+ `.eprj3` 文件夹化工程格式（`.esch2` / `.epcb2`）
 
 ---
