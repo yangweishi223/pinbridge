@@ -35,10 +35,26 @@ python -m pinbridge mcp
 
 # 7. 运行全量自动化单元测试与 CLI 集成测试
 python -m unittest discover -s tests -v
+
+# 8. 在嘉立创EDA专业版半离线模式下运行无头端到端实机验证（导出前后对比截图与日志）
+python scripts/run_live_e2e.py
 ```
+
+## 嘉立创EDA专业版 `v4.1.128` 实机无头验证证据
+
+在立创系统库真实器件（`STM32F103C8T6 / C8734` + `CL10B104KB8NNNC / C1591`）构建的 `.eprj3` 工程上，通过 `lceda-pro open --headless true` 与 `invoke` 完成全链路实测（日志见 `docs/evidence/`）：
+
+1. **审计与画布打标（`DMT_EditorControl.generateIndicatorMarkers`）**：自动在原理图上以红/橙色圆圈标出 `PA9`/`PA10` 漂移、`BOOT0` 悬空、`I2C1` 缺上拉、`USB` 缺 ESD 与去耦不足（5 个 HIGH + 2 个 MEDIUM）。
+2. **源数据标签同步与 `SCH_Drc` 复验（`SCH_SourcePrimitiveAttribute.updateNetLabel` + `waitForPersistReady`）**：将 `PA10` (`UART1_TX -> UART1_RX`)、`PA9` (`UART1_RX -> UART1_TX`) 实时落盘，清除旧标注，`SCH_Drc` 返回 0 Error，磁盘复审确认引脚漂移 `2 -> 0`（`10/10` 匹配），`P1.esch2` 通过严格 `lceda-pro format validate`（0 Error）。
+3. **PCB 规则下发与 `PCB_Drc` 复验（`PCB_Document.importChanges` + `PCB_Drc`）**：非交互导入 13 条网络，幂等创建并读回验证 `PB_POWER_LOGIC`、`PB_HIGH_SPEED_CLK`、`PB_ANALOG_SENSE` 三个 NetClass 及 `PB_USB_DIFF90` 差分对，执行 `PCB_Drc.check()` 并在画布渲染未布线 DRC 标记（注：编辑器原生保存的 `PCB1.epcb2` 含 `PREFERENCE`/`PRIMITIVE` 默认模板空字段，使用官方 `format validate --lenient true` 校验为 0 Error）。
+
+| 1. 同步前原理图画布打标 | 2. 同步后原理图（标定清除 + 引脚修正） | 3. PCB 规则下发与实时 DRC |
+| :---: | :---: | :---: |
+| ![同步前画布打标](docs/evidence/before_markers.png) | ![同步后原理图](docs/evidence/after_sync.png) | ![PCB规则与DRC](docs/evidence/pcb_rules.png) |
 
 ## 目录说明
 - `pinbridge/`：核心解析器、体检引擎、CLI 桥接、JS 生成器与 MCP Server。
 - `examples/`：3 套覆盖 STM32F103、TI MSPM0G3519、STM32H743 的完整可运行测试工程。
-- `docs/`：[立项申报稿](docs/PROPOSAL.md)、[目标验收表](docs/ACCEPTANCE.md)、[架构说明](docs/ARCHITECTURE.md)。
+- `scripts/`：端到端无头实机验证脚本（`run_live_e2e.py`）。
+- `docs/`：[立项申报稿](docs/PROPOSAL.md)、[目标验收表](docs/ACCEPTANCE.md)、[架构说明](docs/ARCHITECTURE.md) 与 [实机证据目录](docs/evidence/)。
 - `SKILL.md`：AI Agent 通用技能说明。

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "schematicName": "Schematic1",
+    "pageName": "P1",
+    "tabId": "16ecdd8fb4fd70e4@57ebf2fb4fca7f5eb7ef874cebbd6c641350ef37a550dd9c57383630bba40ba8",
+    "highMarkerCount": 5,
+    "medMarkerCount": 2,
+    "exportedPng": {
+      "path": "D:/JLCProject/projects/PinBridge_STM32_LiveDemo/pinbridge_before_markers.png",
+      "bytes": 88256
+    }
+  },
+  "logs": [],
+  "durationMs": 6094
+}

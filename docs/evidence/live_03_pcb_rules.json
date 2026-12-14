@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "existingNetCount": 13,
+    "netClassResults": [
+      {
+        "name": "PB_POWER_LOGIC",
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "ok": true
+      },
+      {
+        "name": "PB_HIGH_SPEED_CLK",
+        "nets": [
+          "SPI1_SCK",
+          "SWCLK",
+          "SWDIO"
+        ],
+        "ok": true
+      },
+      {
+        "name": "PB_ANALOG_SENSE",
+        "nets": [
+          "ADC_TEMP"
+        ],
+        "ok": true
+      }
+    ],
+    "diffPairResults": [
+      {
+        "name": "PB_USB_DIFF90",
+        "pos": "USB_DP",
+        "neg": "USB_DM",
+        "ok": true
+      }
+    ],
+    "verifiedNetClassNames": [
+      "PB_POWER_LOGIC",
+      "PB_HIGH_SPEED_CLK",
+      "PB_ANALOG_SENSE"
+    ],
+    "verifiedDiffPairNames": [
+      "PB_USB_DIFF90"
+    ],
+    "pcbDrcCategoryCount": 1,
+    "exportedPng": {
+      "path": "D:/JLCProject/projects/PinBridge_STM32_LiveDemo/pinbridge_pcb_rules.png",
+      "bytes": 50857
+    }
+  },
+  "logs": [],
+  "durationMs": 9288
+}

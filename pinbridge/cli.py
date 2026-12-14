@@ -19,7 +19,9 @@ from pinbridge.mcu_parsers import load_mcu_config
 from pinbridge.report import render_markdown_report
 
 
-def validate_project_files(project_dir: str | Path, lceda_exe: str | None = None) -> dict[str, Any]:
+def validate_project_files(
+    project_dir: str | Path, lceda_exe: str | None = None, lenient: bool = False
+) -> dict[str, Any]:
     cli = LcedaCli(lceda_exe)
     root = Path(project_dir)
     if root.is_file():
@@ -30,7 +32,7 @@ def validate_project_files(project_dir: str | Path, lceda_exe: str | None = None
     results = []
     all_ok = bool(files)
     for f in files:
-        res = cli.format_validate(f)
+        res = cli.format_validate(f, lenient=lenient)
         val = res.get("value", {}) if isinstance(res.get("value"), dict) else {}
         summary = val.get("summary", {}) if isinstance(val.get("summary"), dict) else {}
         file_ok = bool(res.get("ok")) and bool(val.get("ok", False))
@@ -47,6 +49,7 @@ def validate_project_files(project_dir: str | Path, lceda_exe: str | None = None
         )
     return {
         "ok": all_ok,
+        "lenient": lenient,
         "lceda_exe": cli.executable,
         "checked_files": len(files),
         "results": results,
@@ -71,7 +74,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
-    res = validate_project_files(args.project, args.lceda_exe)
+    res = validate_project_files(args.project, args.lceda_exe, lenient=bool(args.lenient))
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0 if res["ok"] else 1
 
@@ -227,6 +230,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp_val = sub.add_parser("validate", help="调用官方 lceda-pro format validate 校验 .eprj3 工程")
     sp_val.add_argument("project", help=".eprj3 工程目录或索引文件路径")
+    sp_val.add_argument("--lenient", action="store_true", help="启用宽松校验（兼容编辑器原生保存模板字段）")
     sp_val.set_defaults(func=cmd_validate)
 
     sp_aud = sub.add_parser("audit", help="执行软硬引脚协同审计 + 硬件体检 + PCB 规则推导")

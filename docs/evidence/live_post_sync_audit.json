@@ -1,0 +1,178 @@
+{
+  "project_name": "PinBridge_STM32_LiveDemo",
+  "project_dir": "D:\\JLCProject\\projects\\PinBridge_STM32_LiveDemo",
+  "mcu_designator": "U1",
+  "mcu_part": "STM32F103C8T6",
+  "mcu_source": "D:\\pinbridge\\examples\\01_stm32f103_usb_i2c\\firmware.ioc",
+  "stats": {
+    "total_components": 3,
+    "total_nets": 13,
+    "mcu_configured_pins": 10,
+    "mcu_matched_pins": 10,
+    "findings_total": 5,
+    "severity": {
+      "HIGH": 3,
+      "MEDIUM": 2,
+      "LOW": 0
+    },
+    "sync_actions_count": 0,
+    "derived_net_classes": 3,
+    "derived_diff_pairs": 1
+  },
+  "findings": [
+    {
+      "rule_id": "HW_BOOT0_FLOATING",
+      "severity": "HIGH",
+      "category": "HARDWARE_CHECK",
+      "title": "U1 的 BOOT0 引脚悬空",
+      "detail": "BOOT0 引脚未接入网络，上电可能进入异常启动模式或随机复位。",
+      "suggestion": "为 BOOT0 增加 10kΩ 下拉电阻到 GND（如需 ISP 下载可配拨码/按键上拉）。",
+      "component": "U1",
+      "pin": "BOOT0",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 645.0,
+      "y": 495.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_STM32_LiveDemo\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "HW_DECOUPLING_INSUFFICIENT",
+      "severity": "MEDIUM",
+      "category": "HARDWARE_CHECK",
+      "title": "MCU 电源去耦电容数量偏少（检测到 1 颗 / 4 个 VDD 引脚）",
+      "detail": "U1 有 4 个 VDD/VDDA 电源引脚，当前仅识别到 1 颗 3.3V-GND 去耦电容。",
+      "suggestion": "建议每组 VDD/VSS 就近放置 1 颗 100nF (0402/0603) 陶瓷去耦电容，VDDA 单独加 100nF + 1uF 滤波。",
+      "component": "U1",
+      "pin": "",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 560.0,
+      "y": 420.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_STM32_LiveDemo\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "HW_I2C_NO_PULLUP",
+      "severity": "HIGH",
+      "category": "HARDWARE_CHECK",
+      "title": "I2C 总线 `I2C1_SCL` 缺少外部上拉电阻",
+      "detail": "在 `I2C1_SCL` 网络上未检测到连接到 3V3/VDD 的上拉电阻（R*），开漏总线将无法拉高通信。",
+      "suggestion": "在 `I2C1_SCL` 与 3V3 之间增加 4.7kΩ（或 2.2kΩ 高速）上拉电阻。",
+      "component": "U1",
+      "pin": "PB6",
+      "current_net": "I2C1_SCL",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 645.0,
+      "y": 475.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_STM32_LiveDemo\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "HW_I2C_NO_PULLUP",
+      "severity": "HIGH",
+      "category": "HARDWARE_CHECK",
+      "title": "I2C 总线 `I2C1_SDA` 缺少外部上拉电阻",
+      "detail": "在 `I2C1_SDA` 网络上未检测到连接到 3V3/VDD 的上拉电阻（R*），开漏总线将无法拉高通信。",
+      "suggestion": "在 `I2C1_SDA` 与 3V3 之间增加 4.7kΩ（或 2.2kΩ 高速）上拉电阻。",
+      "component": "U1",
+      "pin": "PB7",
+      "current_net": "I2C1_SDA",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 645.0,
+      "y": 485.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_STM32_LiveDemo\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "HW_USB_NO_ESD",
+      "severity": "MEDIUM",
+      "category": "HARDWARE_CHECK",
+      "title": "USB 差分线缺少 ESD 静电保护器件",
+      "detail": "检测到 USB 信号网络 USB_DM, USB_DP，未发现 USBLC6/SRV05 等 TVS/ESD 保护芯片。",
+      "suggestion": "建议在 USB 接口靠近座子处增加低结电容 ESD 保护器件（如 USBLC6-2SC6）并按 90Ω 差分走线。",
+      "component": "U1",
+      "pin": "PA11",
+      "current_net": "USB_DM,USB_DP",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 645.0,
+      "y": 375.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_STM32_LiveDemo\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    }
+  ],
+  "sync_actions": [],
+  "pcb_rules": {
+    "net_classes": [
+      {
+        "name": "PB_POWER_LOGIC",
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "track_width_mil": 15.0,
+        "clearance_mil": 8.0,
+        "color": {
+          "r": 234,
+          "g": 88,
+          "b": 12,
+          "alpha": 1
+        },
+        "rationale": "MCU 3.3V 逻辑电源与参考地，降低电源阻抗与压降。"
+      },
+      {
+        "name": "PB_HIGH_SPEED_CLK",
+        "nets": [
+          "SPI1_SCK",
+          "SWCLK",
+          "SWDIO"
+        ],
+        "track_width_mil": 8.0,
+        "clearance_mil": 8.0,
+        "color": {
+          "r": 37,
+          "g": 99,
+          "b": 235,
+          "alpha": 1
+        },
+        "rationale": "晶振/SPI/调试时钟等高频敏感信号，保持 3W 间距约束。"
+      },
+      {
+        "name": "PB_ANALOG_SENSE",
+        "nets": [
+          "ADC_TEMP"
+        ],
+        "track_width_mil": 10.0,
+        "clearance_mil": 10.0,
+        "color": {
+          "r": 22,
+          "g": 163,
+          "b": 74,
+          "alpha": 1
+        },
+        "rationale": "ADC/采样与模拟基准网络，远离开关电源与高频数字线。"
+      }
+    ],
+    "diff_pairs": [
+      {
+        "name": "PB_USB_DIFF90",
+        "positive_net": "USB_DP",
+        "negative_net": "USB_DM",
+        "target_impedance_ohm": 90,
+        "trace_width_mil": 6.5,
+        "gap_mil": 6.0,
+        "rationale": "USB Full-Speed/High-Speed 差分对，需 90 Ohm 差分阻抗与等长控制。"
+      }
+    ]
+  }
+}

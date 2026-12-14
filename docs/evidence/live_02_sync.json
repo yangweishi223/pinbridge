@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "schematicName": "Schematic1",
+    "pageName": "P1",
+    "appliedCount": 2,
+    "results": [
+      {
+        "pin": "PA10",
+        "action": "UPDATE_NET_LABEL",
+        "newNet": "UART1_RX",
+        "res": {
+          "ok": true,
+          "value": {
+            "primitiveId": "1579044f5cc12653",
+            "net": "UART1_RX"
+          }
+        }
+      },
+      {
+        "pin": "PA9",
+        "action": "UPDATE_NET_LABEL",
+        "newNet": "UART1_TX",
+        "res": {
+          "ok": true,
+          "value": {
+            "primitiveId": "d5a6f7d7ef875114",
+            "net": "UART1_TX"
+          }
+        }
+      }
+    ],
+    "persist": {
+      "ok": true,
+      "value": {
+        "waitedMs": 645,
+        "pendingDocs": []
+      }
+    },
+    "removedMarkers": true,
+    "schDrcErrorCount": 0,
+    "schDrcTotalCount": 12,
+    "exportedPng": {
+      "path": "D:/JLCProject/projects/PinBridge_STM32_LiveDemo/pinbridge_after_sync.png",
+      "bytes": 84041
+    }
+  },
+  "logs": [],
+  "durationMs": 5048
+}
