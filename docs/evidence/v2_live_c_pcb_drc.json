@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "stackupId": "JLC04161H-7628",
+    "existingNetCount": 13,
+    "netClassResults": [
+      {
+        "name": "PB_POWER_LOGIC",
+        "nets": [
+          "3V3"
+        ],
+        "widthMm": 0.3048,
+        "clearanceMm": 0.2032,
+        "ok": true
+      },
+      {
+        "name": "PB_HIGH_SPEED_CLK",
+        "nets": [
+          "SPI1_MOSI",
+          "SPI1_SCK",
+          "SWCLK",
+          "SWDIO"
+        ],
+        "widthMm": 0.2032,
+        "clearanceMm": 0.2032,
+        "ok": true
+      }
+    ],
+    "diffPairResults": [
+      {
+        "name": "PB_USB_DIFF90",
+        "pos": "USB_DP",
+        "neg": "USB_DM",
+        "widthMm": 0.1575,
+        "gapMm": 0.1524,
+        "ok": true
+      }
+    ],
+    "eqGroupResults": [
+      {
+        "name": "PB_USB_DIFF90_EQLEN",
+        "nets": [
+          "USB_DP",
+          "USB_DM"
+        ],
+        "ok": true
+      }
+    ],
+    "ruleConfigWritten": true,
+    "netRulesWritten": true,
+    "writtenTrackPresets": [
+      {
+        "key": "PB_POWER_LOGIC_TRK",
+        "defaultMm": 0.3048
+      },
+      {
+        "key": "PB_HIGH_SPEED_CLK_TRK",
+        "defaultMm": 0.2032
+      }
+    ],
+    "writtenDiffPresets": [
+      {
+        "key": "PB_USB_DIFF90_JLC04161H-7628",
+        "widthMm": 0.1575,
+        "gapMm": 0.1524
+      }
+    ],
+    "boundNetClassTracks": [
+      {
+        "name": "PB_POWER_LOGIC",
+        "trackPreset": "PB_POWER_LOGIC_TRK"
+      },
+      {
+        "name": "PB_HIGH_SPEED_CLK",
+        "trackPreset": "PB_HIGH_SPEED_CLK_TRK"
+      }
+    ],
+    "verifiedNetClassNames": [
+      "PB_POWER_LOGIC",
+      "PB_HIGH_SPEED_CLK"
+    ],
+    "verifiedDiffPairNames": [
+      "PB_USB_DIFF90"
+    ],
+    "verifiedEqGroupNames": [
+      "PB_USB_DIFF90_EQLEN"
+    ],
+    "pcbDrcCategoryCount": 1,
+    "exportedPng": {
+      "path": "D:/JLCProject/projects/PinBridge_V2_LiveShowcase/v2_pcb_full_drc.png",
+      "bytes": 54579
+    }
+  },
+  "logs": [],
+  "durationMs": 6978
+}

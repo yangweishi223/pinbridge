@@ -1,0 +1,133 @@
+{
+  "stackup_plan": {
+    "stackup": {
+      "stackup_id": "JLC04161H-7628",
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "outer_copper_oz": 1.0,
+      "inner_copper_oz": 0.5,
+      "dielectric_er": 4.6,
+      "jlc_capability_preset": "JLCPCB Capability(Multiple Layers Board)",
+      "usb_90_width_mil": 6.2,
+      "usb_90_gap_mil": 6.0,
+      "can_120_width_mil": 5.0,
+      "can_120_gap_mil": 10.0,
+      "se_50_width_mil": 11.4,
+      "min_track_mil": 3.5,
+      "min_clearance_mil": 3.5,
+      "min_via_drill_mm": 0.3,
+      "min_via_od_mm": 0.45,
+      "free_proto_eligible": true,
+      "notes": "嘉立创标准 4 层 7628 阻抗层压（1.6mm），高性价比，免费阻抗控制推荐默认层压。"
+    },
+    "ipc2152": {
+      "high_current_a": 2.5,
+      "high_current_width_mil": 41.9,
+      "high_current_width_mm": 1.064,
+      "logic_current_a": 0.8,
+      "logic_current_width_mil": 12.0,
+      "logic_current_width_mm": 0.305
+    },
+    "net_classes": [
+      {
+        "name": "PB_POWER_LOGIC",
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "track_width_mil": 12.0,
+        "clearance_mil": 8.0,
+        "color": {
+          "r": 234,
+          "g": 88,
+          "b": 12,
+          "alpha": 1
+        },
+        "rationale": "[JLC04161H-7628 | 1.0oz | IPC-2152 0.8A] 推荐线宽 12.0 mil (0.305 mm)，降低 3.3V/GND 回路压降。"
+      },
+      {
+        "name": "PB_HIGH_SPEED_CLK",
+        "nets": [
+          "SPI1_MOSI",
+          "SPI1_SCK",
+          "SWCLK",
+          "SWDIO"
+        ],
+        "track_width_mil": 8.0,
+        "clearance_mil": 8.0,
+        "color": {
+          "r": 37,
+          "g": 99,
+          "b": 235,
+          "alpha": 1
+        },
+        "rationale": "[JLC04161H-7628] 高频时钟/SPI 信号线宽 8.0 mil，保持 ≥8.0 mil 抗串扰间距。"
+      }
+    ],
+    "diff_pairs": [
+      {
+        "name": "PB_USB_DIFF90",
+        "positive_net": "USB_DP",
+        "negative_net": "USB_DM",
+        "target_impedance_ohm": 90,
+        "trace_width_mil": 6.2,
+        "gap_mil": 6.0,
+        "rationale": "[JLC04161H-7628] 嘉立创官方 90Ω USB 差分参数：线宽 6.2 mil (0.157 mm) / 线距 6.0 mil (0.152 mm)。"
+      }
+    ]
+  },
+  "dfm": {
+    "ok": true,
+    "stackup_id": "JLC04161H-7628",
+    "stackup": {
+      "stackup_id": "JLC04161H-7628",
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "outer_copper_oz": 1.0,
+      "inner_copper_oz": 0.5,
+      "dielectric_er": 4.6,
+      "jlc_capability_preset": "JLCPCB Capability(Multiple Layers Board)",
+      "usb_90_width_mil": 6.2,
+      "usb_90_gap_mil": 6.0,
+      "can_120_width_mil": 5.0,
+      "can_120_gap_mil": 10.0,
+      "se_50_width_mil": 11.4,
+      "min_track_mil": 3.5,
+      "min_clearance_mil": 3.5,
+      "min_via_drill_mm": 0.3,
+      "min_via_od_mm": 0.45,
+      "free_proto_eligible": true,
+      "notes": "嘉立创标准 4 层 7628 阻抗层压（1.6mm），高性价比，免费阻抗控制推荐默认层压。"
+    },
+    "board_size_mm": {
+      "width": null,
+      "height": null
+    },
+    "checks": [
+      {
+        "check_id": "JLC_BOARD_SIZE",
+        "status": "WARN",
+        "title": "未检测到封闭 PCB 板框（Layer 11）",
+        "detail": "投板前需在 BoardOutline 层绘制封闭板框，建议控制在 100×100mm 内以享受嘉立创免费打样。"
+      },
+      {
+        "check_id": "JLC_LCSC_BOM_COVERAGE",
+        "status": "WARN",
+        "title": "立创 C 编号覆盖率 0/5 (0%)",
+        "detail": "存在缺少立创 C 编号的器件，可能导致 SMT 下单时无法自动匹配料号。"
+      },
+      {
+        "check_id": "JLC_IMPEDANCE_STACKUP",
+        "status": "PASS",
+        "title": "叠层 JLC04161H-7628 (4 层) 匹配当前信号阻抗需求",
+        "detail": "USB 90Ω: 6.2/6.0 mil；CAN 120Ω: 5.0/10.0 mil；最小过孔 0.3/0.45 mm。"
+      },
+      {
+        "check_id": "JLC_MIN_TRACK_CAPABILITY",
+        "status": "PASS",
+        "title": "最细推导线宽 8.0 mil vs 工艺下限 3.5 mil",
+        "detail": "全部推导网络类线宽满足嘉立创工艺能力要求。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "sch_strict_ok": true,
+  "all_lenient_ok": true,
+  "strict": {
+    "ok": false,
+    "lenient": false,
+    "lceda_exe": "D:\\lceda-pro\\lceda-pro.EXE",
+    "checked_files": 3,
+    "results": [
+      {
+        "file": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\panel\\Panel1.epan2",
+        "ok": true,
+        "errors": 0,
+        "warnings": 1,
+        "problems": [
+          {
+            "severity": "warning",
+            "code": "COMPANION_MISSING",
+            "message": "PANEL 文档段缺少 CANVAS",
+            "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+            "docIndex": 0,
+            "docUuid": "5e5028d708c6302b",
+            "docType": "PANEL"
+          }
+        ]
+      },
+      {
+        "file": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\pcb\\PCB1.epcb2",
+        "ok": false,
+        "errors": 4,
+        "warnings": 0,
+        "problems": [
+          {
+            "severity": "error",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"preferenceConfig\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "preferenceConfig",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 981,
+            "fileLine": 982,
+            "offset": 288079,
+            "type": "PREFERENCE",
+            "id": "PREFERENCE"
+          },
+          {
+            "severity": "error",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"display\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "display",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 986,
+            "fileLine": 987,
+            "offset": 290050,
+            "type": "PRIMITIVE",
+            "id": "[\"PRIMITIVE\",\"DRC\",0]"
+          },
+          {
+            "severity": "error",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"display\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "display",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 987,
+            "fileLine": 988,
+            "offset": 290139,
+            "type": "PRIMITIVE",
+            "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+          },
+          {
+            "severity": "error",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"display\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "display",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 988,
+            "fileLine": 989,
+            "offset": 290241,
+            "type": "PRIMITIVE",
+            "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+          },
+          {
+            "severity": "info",
+            "code": "REF_UNVERIFIABLE",
+            "message": "META.board=\"3645fcb6f9e3e7aa\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+            "field": "board",
+            "value": "3645fcb6f9e3e7aa",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 849,
+            "fileLine": 850,
+            "offset": 259835,
+            "type": "META",
+            "id": "META"
+          }
+        ]
+      },
+      {
+        "file": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+        "ok": true,
+        "errors": 0,
+        "warnings": 1,
+        "problems": [
+          {
+            "severity": "warning",
+            "code": "COMPANION_MISSING",
+            "message": "SCH_PAGE 文档段缺少 CANVAS",
+            "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+            "docIndex": 20,
+            "docUuid": "7abc99cbc3148b0a",
+            "docType": "SCH_PAGE"
+          },
+          {
+            "severity": "info",
+            "code": "REF_UNVERIFIABLE",
+            "message": "META.schematic=\"e69c17cbdc8cc3c4\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+            "field": "schematic",
+            "value": "e69c17cbdc8cc3c4",
+            "docIndex": 20,
+            "docUuid": "7abc99cbc3148b0a",
+            "docType": "SCH_PAGE",
+            "recordIndex": 904,
+            "fileLine": 905,
+            "offset": 325349,
+            "type": "META",
+            "id": "META"
+          }
+        ]
+      }
+    ]
+  },
+  "lenient": {
+    "ok": true,
+    "lenient": true,
+    "lceda_exe": "D:\\lceda-pro\\lceda-pro.EXE",
+    "checked_files": 3,
+    "results": [
+      {
+        "file": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\panel\\Panel1.epan2",
+        "ok": true,
+        "errors": 0,
+        "warnings": 1,
+        "problems": [
+          {
+            "severity": "warning",
+            "code": "COMPANION_MISSING",
+            "message": "PANEL 文档段缺少 CANVAS",
+            "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+            "docIndex": 0,
+            "docUuid": "5e5028d708c6302b",
+            "docType": "PANEL"
+          }
+        ]
+      },
+      {
+        "file": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\pcb\\PCB1.epcb2",
+        "ok": true,
+        "errors": 0,
+        "warnings": 4,
+        "problems": [
+          {
+            "severity": "warning",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"preferenceConfig\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "preferenceConfig",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 981,
+            "fileLine": 982,
+            "offset": 288079,
+            "type": "PREFERENCE",
+            "id": "PREFERENCE"
+          },
+          {
+            "severity": "warning",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"display\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "display",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 986,
+            "fileLine": 987,
+            "offset": 290050,
+            "type": "PRIMITIVE",
+            "id": "[\"PRIMITIVE\",\"DRC\",0]"
+          },
+          {
+            "severity": "warning",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"display\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "display",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 987,
+            "fileLine": 988,
+            "offset": 290139,
+            "type": "PRIMITIVE",
+            "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+          },
+          {
+            "severity": "warning",
+            "code": "SCHEMA_REQUIRED",
+            "message": "缺少必填字段 \"display\"",
+            "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+            "field": "display",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 988,
+            "fileLine": 989,
+            "offset": 290241,
+            "type": "PRIMITIVE",
+            "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+          },
+          {
+            "severity": "info",
+            "code": "REF_UNVERIFIABLE",
+            "message": "META.board=\"3645fcb6f9e3e7aa\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+            "field": "board",
+            "value": "3645fcb6f9e3e7aa",
+            "docIndex": 17,
+            "docUuid": "5c5287c5b7218c9b",
+            "docType": "PCB",
+            "recordIndex": 849,
+            "fileLine": 850,
+            "offset": 259835,
+            "type": "META",
+            "id": "META"
+          }
+        ]
+      },
+      {
+        "file": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+        "ok": true,
+        "errors": 0,
+        "warnings": 1,
+        "problems": [
+          {
+            "severity": "warning",
+            "code": "COMPANION_MISSING",
+            "message": "SCH_PAGE 文档段缺少 CANVAS",
+            "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+            "docIndex": 20,
+            "docUuid": "7abc99cbc3148b0a",
+            "docType": "SCH_PAGE"
+          },
+          {
+            "severity": "info",
+            "code": "REF_UNVERIFIABLE",
+            "message": "META.schematic=\"e69c17cbdc8cc3c4\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+            "field": "schematic",
+            "value": "e69c17cbdc8cc3c4",
+            "docIndex": 20,
+            "docUuid": "7abc99cbc3148b0a",
+            "docType": "SCH_PAGE",
+            "recordIndex": 904,
+            "fileLine": 905,
+            "offset": 325349,
+            "type": "META",
+            "id": "META"
+          }
+        ]
+      }
+    ]
+  }
+}

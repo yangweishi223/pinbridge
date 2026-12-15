@@ -1,50 +1,49 @@
-# 嘉立创EDA「AI驱动硬件开发工具生态热身赛」报名立项申报表（草稿）
+# 嘉立创EDA「AI驱动硬件开发工具生态热身赛」报名立项申报表
 
-> 说明：以下内容按赛事立项要求整理，可直接复制粘贴至嘉立创微信报名页提交审核。
+> 说明：以下内容已按最新实机验证成果（PinBridge v0.2.0）整理，可直接复制粘贴至嘉立创微信报名页提交审核。
 
 ## 一、基本信息
 - **参赛赛道**：AI Agent 赛道（重点推荐）
-- **项目名称**：PinBridge —— 面向 MCU 开发的软硬件协同闭环与 PCB 规则自动化 Agent
+- **项目名称**：PinBridge —— 面向 MCU 开发的软硬件双向协同求解、立创基础库自愈与工艺联动 Agent
 - **开源协议**：MIT
 - **GitHub 公开仓库**：`https://github.com/yangweishi223/pinbridge`
-- **核心接入底座**：嘉立创EDA专业版 `v4.1.70+`（实测 `v4.1.128`）内置 CLI（`lceda-pro`）+ `.eprj3` 文件夹化工程格式（`.esch2` / `.epcb2`）
+- **核心接入底座**：嘉立创EDA专业版 `v4.1.70+`（实测 `v4.1.128.eafc08c8`）内置 CLI（`lceda-pro`）+ `.eprj3` 文件夹化工程格式（`.esch2` / `.epcb2`）
 
 ---
 
 ## 二、解决的真实硬件工程痛点
-在 STM32、TI MSPM0 等嵌入式主控电路与电赛/工业控制板卡开发中，工程师最常遇到三类高成本返工问题：
-1. **软硬引脚漂移**：固件侧在 STM32CubeMX（`.ioc`）或 TI SysConfig（`.syscfg`）中调整了 UART / SPI / I2C / PWM / CAN / ADC 引脚复用与用户标签，但原理图网络标签忘记同步，导致制板回板后被迫飞线。
-2. **MCU 外围必踩坑漏检**：`BOOT0`/`NRST` 上下拉与复位滤波、`SWD` 调试口与普通 GPIO 复用冲突、`VDD`/`VDDA` 去耦电容遗漏、`I2C` 缺上拉电阻、`USB D+/D-` 或 `CAN_H/L` 缺保护器件、3.3V 与 5V 信号跨压直连等，传统电气规则（ERC）难以结合 MCU 语义自动发现。
-3. **原理图到 PCB 规则断层**：原理图导入 PCB 后，工程师仍需手动逐条建立电源网络类（NetClass）、`USB`/`CAN` 差分对（Differential Pair）和高速/大电流间距线宽规则，耗时且容易遗漏。
+在 STM32、TI MSPM0 等嵌入式主控板卡开发中，传统纯检查类脚本和通用 AI 对话存在四类核心瓶颈：
+1. **PCB 飞线跨芯片大交叉却难以反推固件改脚**：固件侧随手分配了 UART/I2C/SPI 引脚，导入 PCB 后因外壳接口方向限制导致飞线横穿主控芯片形成“蜘蛛网”，手动查数据手册 AF 复用表再双端改原理图与 `.ioc`/`.syscfg` 极易出错。
+2. **传统审查工具“只报错不动手”，不联动立创基础库**：查出 `I2C` 缺上拉、`BOOT0` 悬空、`VDD` 去耦不足、`USB` 缺 ESD 后，工程师仍要手动去元件库找料、区分基础库/扩展库（避免 SMT ¥20/种换料费）、逐颗摆件连线。
+3. **芯片信号语义与嘉立创制板叠层工艺脱节**：原理图导入 PCB 后，90Ω USB / 120Ω CAN 差分线宽线距与大电流电源线宽需要人工对照嘉立创 2/4/6 层叠层表与 IPC-2152 逐条配置进 DRC 规则表。
+4. **硬件体检规则写死在代码里，难以泛化到新器件**：遇到陌生芯片或传感器时，需要人工通读几十页 PDF 数据手册才能总结出耐压、退耦、上下拉和 ESD 约束。
 
 ---
 
-## 三、项目方案与核心创新
-**PinBridge** 采用「**确定性规则引擎 + 嘉立创EDA CLI 实操闭环 + 通用 AI Agent Skill / MCP**」三层架构：
-1. **双源结构化解析层（纯文本确定性引擎）**
-   - 直接解析嘉立创EDA `.eprj3`（`.esch2` 符号/引脚/导线/网络标签几何连通图 + `.epcb2` `PAD_NET` 焊盘网络表）与固件配置（STM32CubeMX `.ioc`、TI SysConfig `.syscfg` 及通用 JSON 引脚表），结合芯片外设语义输出零幻觉的差异与体检清单。
-2. **嘉立创EDA CLI 闭环执行层**
-   - **画布可视化打标**：调用 `DMT_EditorControl.generateIndicatorMarkers()` 与 `zoomToRegion()` / `getCurrentRenderedAreaImage()`，直接在原理图/PCB 画布上以红/橙/蓝颜色圈出冲突引脚与隐患器件，并导出前后对比图。
-   - **安全改版与格式门禁**：支持经 `SCH_SourcePrimitiveAttribute`（在线/半离线会话）或 `.esch2` 安全文本改写批量同步网络标签，改动后必须通过官方 `lceda-pro format validate` 校验、`waitForPersistReady()` / `waitForAllDocsConsistent()` 等待与 `SCH_Drc.check()` 复验。
-   - **PCB 规则自动下发**：根据 MCU 引脚功能与网络语义自动推导电源 NetClass、USB/CAN 差分对及线宽/间距建议，通过 `PCB_Drc.createNetClass()` / `createDifferentialPair()` / `overwriteNetRules()` 一键下发并执行 `PCB_Drc.check()` 验收。
-3. **跨客户端 AI Agent 交互层**
-   - 提供精简 `SKILL.md` 与标准 JSON-RPC 2.0 `stdio` MCP Server（零第三方依赖），原生兼容 Antigravity、Claude Code、Codex 等 AI 助手；由 AI 负责自然语言意图拆解、芯片手册约束权衡与多轮闭环汇报，所有工程读写与规则检验由确定性代码执行。
+## 三、项目方案与四大核心创新（已全部实机无头验证）
+**PinBridge** 采用「**确定性几何/约束引擎 + 嘉立创EDA CLI 实机读写闭环 + 9 工具标准 MCP / Skill**」架构，实现四项高辨识度创新：
+
+1. **创新一：PCB 飞线驱动的软硬双向引脚最优重映射求解器（HW/FW Co-Design）**
+   - 直接解析 `.epcb2` 封装焊盘精确坐标（与实机 `PCB_Document.getRatlines()` 亚 mil 级对齐），结合 STM32F103 / TI MSPM0G3519 / STM32H743 真实 AF 复用矩阵，用分支定界算法最小化 2D 飞线交叉数与总长度；
+   - **双向自动回写**：硬件侧经 EasyEDA Pro CLI 自动改原理图并 `PCB_Document.importChanges()`，固件侧同步生成优化后的 `.ioc` 补丁、C 头文件 `pinbridge_pins.h` 与前后对比矢量 SVG。
+   - **实机验证成果**：在 3 外设跨芯片交叉示范板上，飞线交叉数由 **`5 -> 0`（下降 100%）**，总飞线长度由 **`2626.5 -> 1077.5 mil`（缩短 59.0%）**。
+2. **创新二：立创 SMT 基础库原理图缺件自动补画（Auto-Heal Schematic）**
+   - 针对检出的 `I2C` 缺上拉、`BOOT0`/`NRST` 悬空、去耦电容不足、`USB` 缺 ESD 等硬件隐患，自动调用 `LIB_Device.getByLcscIds()` 检索嘉立创 **SMT 基础库** 料号（`C23162` 4.7kΩ、`C25804` 10kΩ、`C14663` 100nF，实时读取 `JLCPCB Part Class` 核算换料费节省）与 `C7519`（USBLC6-2SC6），在原理图空闲区自动防重叠放件、自动编位号（`R1..R3`/`C2..C4`/`D1`）、正交连线并经 `SCH_Drc` 复验。
+   - **实机验证成果**：实机补画 7 颗真实器件，基础库命中率 **3/4（75%）** 预计省 SMT 换料费 **¥60**，硬件隐患 **`5 -> 0`**、`SCH_Drc` 0 Error、`P1.esch2` 通过严格 `format validate`（0 Error）。
+3. **创新三：嘉立创标准叠层阻抗联动 + 完整 `PCB_Drc` 物理规则实写与 DFM 预检**
+   - 内置 `JLC02161H`、`JLC04161H-7628`、`JLC04161H-3313`、`JLC06161H-3313` 叠层阻抗参数与 IPC-2152 载流计算；不仅创建 NetClass、差分对与等长组（`createEqualLengthNetGroup`），更通过 `PCB_Drc.overwriteCurrentRuleConfiguration()` 与 `overwriteNetRules()` 将真实 mm/mil 线宽、间距、90Ω/120Ω 差分宽度/间距持久化写入 PCB 规则表并实时回读校验，同步提供 100×100mm 免费打样与立创 BOM C 编号覆盖率预检。
+4. **创新四：芯片数据手册 PDF → 可执行硬件规则编译器**
+   - 零第三方依赖解析芯片 PDF 数据手册（内置 `FlateDecode` 流解析），自动抽取耐压、去耦、总线上下拉、Strap 引脚与差分阻抗要求并保留原文引文溯源，编译为标准 JSON 规则包直接加载进审查引擎与画布打标/自愈闭环。
 
 ---
 
-## 四、项目目标与验收标准（对应赛事目标验收表）
-1. **格式与 CLI 真实接入**：全部测试工程均通过 `lceda-pro format validate` 校验（0 Error），并提供 `lceda-pro doctor` / 无头会话 `open --headless true` / `invoke` 实机运行日志证据。
-2. **双芯片生态实测覆盖**：完整支持 STM32CubeMX `.ioc` 与 TI SysConfig `.syscfg` 解析，同时检测原理图↔固件引脚漂移、原理图↔PCB `PAD_NET` 漂移与 ≥8 类 MCU 硬件专项体检规则。
-3. **≥3 个可一键复现的真实工程案例**：
-   - 案例 1：`STM32F103C8T6` 工业采集板（`.ioc` ↔ `.eprj3` 引脚错位修复 + `I2C` 上拉 / `BOOT0` / `USB` ESD 体检 + USB 差分对规则推导）。
-   - 案例 2：`TI MSPM0G3519` 电赛电机主控板（`.syscfg` ↔ `.eprj3` PWM/UART/ADC 同步 + CAN 差分对与电机电源 NetClass 推导）。
-   - 案例 3：`STM32H743` 电源+CAN+SWD 综合板（原理图↔PCB 焊盘网络一致性审计 + 3.3V/5V 跨压检查 + 画布可视化打标脚本生成与执行）。
-4. **工程化交付**：Python 3.10+ 零第三方依赖开箱即跑，附完整中文 README、目标验收表、自动化单元测试与真实实操演示视频。
+## 四、项目目标与当前实测进度（对应 `docs/ACCEPTANCE.md`）
+- **A1–A7（基础 CLI / 格式门禁 / 双芯片生态 / 画布打标与标签同步闭环）**：已全部实测通过（15/15 自动化测试全绿）。
+- **A8–A11（四大高新颖性能力无头实机全链路验证）**：已全部在嘉立创EDA专业版 `v4.1.128` 半离线无头模式下实机跑通，仓库 `docs/evidence/` 已留存全部前后对比截图（`v2_ratnest_before/after.png`、`v2_after_auto_heal.png`、`v2_pcb_full_drc.png`、`v2_ratnest_comparison.svg`）与 CLI 原始 JSON 日志。
 
 ---
 
-## 五、分阶段开发计划（2026.12 — 2027.02）
-- **阶段 1（12月中旬）**：完成嘉立创EDA `v4.1.128` CLI 能力摸底、仓库骨架、核心解析器（`.eprj3`/`.ioc`/`.syscfg`）、体检规则引擎、MCP Server、Skill 与 3 套基础测试工程。
-- **阶段 2（12月下旬 — 1月上旬）**：在嘉立创EDA半离线模式下实机联调 `generateIndicatorMarkers` 画布打标、`SCH_Source*` 实时标签同步、`PCB_Drc` 规则写入与前后截图导出。
-- **阶段 3（1月中旬 — 1月下旬）**：补充更多真实电赛/开发板案例（含多页原理图、多部件符号与复杂电源树）、多模型实测（Gemini / Claude / GPT）与 CLI 一键验收报告优化。
-- **阶段 4（2月上旬，截止 2027.02.12 前）**：完善中文文档、录制全流程实机演示视频、补齐社区反馈修复并提交最终版本。
+## 五、后续冲刺计划（2026.12 — 2027.02）
+- **阶段 1（12月下旬）**：扩充更多国产/主流 MCU 复用矩阵（STM32G4 / ESP32-S3 / GD32F4 / MSPM0G3507），支持多页原理图与多部件符号跨页求解。
+- **阶段 2（1月上中旬）**：扩展 Auto-Heal 模板库（LDO 电源块、晶振负载电容、CAN 收发器 + 120Ω 终端电阻、SWD 排针）与复杂板卡的自动布局联动验证。
+- **阶段 3（1月下旬 — 2月上旬，截止 2027.02.12 前）**：完成多模型实测对比（Gemini / Claude / GPT）、录制全流程实机演示视频、补齐社区反馈并提交最终参赛版。

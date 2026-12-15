@@ -1,0 +1,232 @@
+{
+  "project_name": "PinBridge_V2_LiveShowcase",
+  "project_dir": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase",
+  "mcu_designator": "U1",
+  "mcu_part": "STM32F103C8T6",
+  "mcu_source": "D:\\pinbridge\\docs\\evidence\\v2_firmware_optimized.ioc",
+  "stats": {
+    "total_components": 13,
+    "total_nets": 14,
+    "mcu_configured_pins": 11,
+    "mcu_matched_pins": 10,
+    "findings_total": 8,
+    "severity": {
+      "HIGH": 3,
+      "MEDIUM": 0,
+      "LOW": 5
+    },
+    "sync_actions_count": 1,
+    "derived_net_classes": 2,
+    "derived_diff_pairs": 1
+  },
+  "findings": [
+    {
+      "rule_id": "PIN_UNCONNECTED",
+      "severity": "HIGH",
+      "category": "PIN_SYNC",
+      "title": "固件已启用引脚 PA0 在原理图中悬空",
+      "detail": "固件将 PA0 分配给 ADC_TEMP（信号 ADC1_IN0），但原理图 U1.10 未连接任何有效网络。",
+      "suggestion": "在原理图 U1 的 PA0 引脚处引线并添加网络标签 ADC_TEMP。",
+      "component": "U1",
+      "pin": "PA0",
+      "current_net": "<UNCONNECTED>",
+      "expected_net": "ADC_TEMP",
+      "canvas": "SCH",
+      "x": 435.0,
+      "y": 445.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "SCH_PCB_PAD_DRIFT",
+      "severity": "HIGH",
+      "category": "SCH_PCB",
+      "title": "原理图与 PCB 焊盘网络不同步：U1.8 (VSSA)",
+      "detail": "原理图 U1.8（VSSA）当前网络为 `GND`，但 PCB `.epcb2` 中 PAD_NET 仍为 `3V3`。",
+      "suggestion": "在嘉立创EDA PCB 端执行「更新/转换原理图到 PCB」（`PCB_Document.importChanges()`）同步网表后再重跑 PCB DRC。",
+      "component": "U1",
+      "pin": "VSSA",
+      "current_net": "3V3",
+      "expected_net": "GND",
+      "canvas": "PCB",
+      "x": 336.0,
+      "y": -479.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\pcb\\PCB1.epcb2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "SCH_PCB_PAD_DRIFT",
+      "severity": "HIGH",
+      "category": "SCH_PCB",
+      "title": "原理图与 PCB 焊盘网络不同步：U1.35 (VSS_2)",
+      "detail": "原理图 U1.35（VSS_2）当前网络为 `GND`，但 PCB `.epcb2` 中 PAD_NET 仍为 `3V3`。",
+      "suggestion": "在嘉立创EDA PCB 端执行「更新/转换原理图到 PCB」（`PCB_Document.importChanges()`）同步网表后再重跑 PCB DRC。",
+      "component": "U1",
+      "pin": "VSS_2",
+      "current_net": "3V3",
+      "expected_net": "GND",
+      "canvas": "PCB",
+      "x": 336.0,
+      "y": -479.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\pcb\\PCB1.epcb2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "BOM_MISSING_ATTR",
+      "severity": "LOW",
+      "category": "BOM",
+      "title": "器件 U1 缺少制造属性（Supplier/Manufacturer Part）",
+      "detail": "器件 U1 (None) 缺少 Supplier/Manufacturer Part，可能影响立创 SMT 贴片自动匹配。",
+      "suggestion": "在嘉立创EDA器件属性中补齐封装名与立创商城编号（Supplier Part，如 Cxxxx）。",
+      "component": "U1",
+      "pin": "",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 520.0,
+      "y": 420.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "BOM_MISSING_ATTR",
+      "severity": "LOW",
+      "category": "BOM",
+      "title": "器件 C1 缺少制造属性（Supplier/Manufacturer Part）",
+      "detail": "器件 C1 (None) 缺少 Supplier/Manufacturer Part，可能影响立创 SMT 贴片自动匹配。",
+      "suggestion": "在嘉立创EDA器件属性中补齐封装名与立创商城编号（Supplier Part，如 Cxxxx）。",
+      "component": "C1",
+      "pin": "",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 220.0,
+      "y": 520.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "BOM_MISSING_ATTR",
+      "severity": "LOW",
+      "category": "BOM",
+      "title": "器件 H1 缺少制造属性（Supplier/Manufacturer Part）",
+      "detail": "器件 H1 (None) 缺少 Supplier/Manufacturer Part，可能影响立创 SMT 贴片自动匹配。",
+      "suggestion": "在嘉立创EDA器件属性中补齐封装名与立创商城编号（Supplier Part，如 Cxxxx）。",
+      "component": "H1",
+      "pin": "",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 200.0,
+      "y": 400.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "BOM_MISSING_ATTR",
+      "severity": "LOW",
+      "category": "BOM",
+      "title": "器件 H2 缺少制造属性（Supplier/Manufacturer Part）",
+      "detail": "器件 H2 (None) 缺少 Supplier/Manufacturer Part，可能影响立创 SMT 贴片自动匹配。",
+      "suggestion": "在嘉立创EDA器件属性中补齐封装名与立创商城编号（Supplier Part，如 Cxxxx）。",
+      "component": "H2",
+      "pin": "",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 200.0,
+      "y": 310.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    },
+    {
+      "rule_id": "BOM_MISSING_ATTR",
+      "severity": "LOW",
+      "category": "BOM",
+      "title": "器件 H3 缺少制造属性（Supplier/Manufacturer Part）",
+      "detail": "器件 H3 (None) 缺少 Supplier/Manufacturer Part，可能影响立创 SMT 贴片自动匹配。",
+      "suggestion": "在嘉立创EDA器件属性中补齐封装名与立创商城编号（Supplier Part，如 Cxxxx）。",
+      "component": "H3",
+      "pin": "",
+      "current_net": "",
+      "expected_net": "",
+      "canvas": "SCH",
+      "x": 200.0,
+      "y": 220.0,
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": ""
+    }
+  ],
+  "sync_actions": [
+    {
+      "action_type": "ADD_NET_LABEL",
+      "component": "U1",
+      "pin": "PA0",
+      "old_net": "",
+      "new_net": "ADC_TEMP",
+      "page_path": "D:\\JLCProject\\projects\\PinBridge_V2_LiveShowcase\\sch\\Schematic1\\P1.esch2",
+      "wire_id": "",
+      "net_attr_id": "",
+      "x": 435.0,
+      "y": 445.0,
+      "reason": "固件配置 ADC1_IN0 未在原理图标注网络"
+    }
+  ],
+  "pcb_rules": {
+    "net_classes": [
+      {
+        "name": "PB_POWER_LOGIC",
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "track_width_mil": 15.0,
+        "clearance_mil": 8.0,
+        "color": {
+          "r": 234,
+          "g": 88,
+          "b": 12,
+          "alpha": 1
+        },
+        "rationale": "MCU 3.3V 逻辑电源与参考地，降低电源阻抗与压降。"
+      },
+      {
+        "name": "PB_HIGH_SPEED_CLK",
+        "nets": [
+          "SPI1_MOSI",
+          "SPI1_SCK",
+          "SWCLK",
+          "SWDIO"
+        ],
+        "track_width_mil": 8.0,
+        "clearance_mil": 8.0,
+        "color": {
+          "r": 37,
+          "g": 99,
+          "b": 235,
+          "alpha": 1
+        },
+        "rationale": "晶振/SPI/调试时钟等高频敏感信号，保持 3W 间距约束。"
+      }
+    ],
+    "diff_pairs": [
+      {
+        "name": "PB_USB_DIFF90",
+        "positive_net": "USB_DP",
+        "negative_net": "USB_DM",
+        "target_impedance_ohm": 90,
+        "trace_width_mil": 6.5,
+        "gap_mil": 6.0,
+        "rationale": "USB Full-Speed/High-Speed 差分对，需 90 Ohm 差分阻抗与等长控制。"
+      }
+    ]
+  }
+}

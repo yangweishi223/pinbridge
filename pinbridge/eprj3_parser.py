@@ -384,15 +384,47 @@ def _parse_esch2_file(path: Path) -> tuple[list[SchComponent], set[str]]:
     return page_components, discovered_nets
 
 
+def _transform_pcb_pad(
+    lx: float, ly: float, cx: float, cy: float, angle: float, layer_id: int
+) -> tuple[float, float]:
+    # Mirror X when component is placed on Bottom Layer (layerId == 2).
+    x = -lx if layer_id == 2 else lx
+    y = ly
+    rad = math.radians(angle % 360.0)
+    cos_a = round(math.cos(rad), 10)
+    sin_a = round(math.sin(rad), 10)
+    rx = x * cos_a - y * sin_a
+    ry = x * sin_a + y * cos_a
+    return (round(cx + rx, 4), round(cy + ry, 4))
+
+
 def _parse_epcb2_file(path: Path) -> PcbInfo:
     records = parse_record_stream(path)
     docs = split_documents(records)
     info = PcbInfo(pcb_path=str(path))
 
+    # First collect local pad coordinates for every embedded FOOTPRINT document
+    footprint_pads: dict[str, dict[str, tuple[float, float]]] = {}
+    for head, recs in docs:
+        if head.get("docType") != "FOOTPRINT":
+            continue
+        fp_uuid = str(head.get("uuid", ""))
+        pmap: dict[str, tuple[float, float]] = {}
+        for r in recs:
+            if r.rec_type == "PAD":
+                pnum = str(r.body.get("num", "")).strip()
+                if pnum:
+                    pmap[pnum] = (
+                        float(r.body.get("centerX", 0.0)),
+                        float(r.body.get("centerY", 0.0)),
+                    )
+        footprint_pads[fp_uuid] = pmap
+
     for head, recs in docs:
         if head.get("docType") != "PCB":
             continue
         comp_designator: dict[str, str] = {}
+        comp_footprint: dict[str, str] = {}
         comp_meta: dict[str, dict[str, Any]] = {}
         pad_net_recs: list[Eprj3Record] = []
         xs: list[float] = []
@@ -412,13 +444,16 @@ def _parse_epcb2_file(path: Path) -> PcbInfo:
                     "id": r.rec_id,
                     "x": float(r.body.get("x", 0.0)),
                     "y": float(r.body.get("y", 0.0)),
-                    "layerId": r.body.get("layerId", 1),
+                    "layerId": int(r.body.get("layerId", 1)),
                     "angle": float(r.body.get("angle", 0.0)),
                 }
             elif r.rec_type == "ATTR":
-                if r.body.get("key") == "Designator":
-                    pid = str(r.body.get("parentId", ""))
+                pid = str(r.body.get("parentId", ""))
+                key = str(r.body.get("key", ""))
+                if key == "Designator":
                     comp_designator[pid] = str(r.body.get("value", "")).strip()
+                elif key == "Footprint":
+                    comp_footprint[pid] = str(r.body.get("value", "")).strip()
             elif r.rec_type == "PAD_NET":
                 pad_net_recs.append(r)
             elif r.rec_type == "POLY" and r.body.get("layerId") == 11:
@@ -430,8 +465,14 @@ def _parse_epcb2_file(path: Path) -> PcbInfo:
 
         for cid, meta in comp_meta.items():
             des = comp_designator.get(cid, cid)
+            fp_uuid = comp_footprint.get(cid, "")
             meta["designator"] = des
+            meta["footprint_uuid"] = fp_uuid
             info.components[des] = meta
+            for pnum, (lx, ly) in footprint_pads.get(fp_uuid, {}).items():
+                info.pad_positions[(des, pnum)] = _transform_pcb_pad(
+                    lx, ly, meta["x"], meta["y"], meta["angle"], meta["layerId"]
+                )
 
         for pr in pad_net_recs:
             try:

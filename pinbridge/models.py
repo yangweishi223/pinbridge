@@ -112,6 +112,7 @@ class PcbInfo:
     nets: list[str] = field(default_factory=list)
     components: dict[str, dict[str, Any]] = field(default_factory=dict)
     pad_nets: list[PcbPadNet] = field(default_factory=list)
+    pad_positions: dict[tuple[str, str], tuple[float, float]] = field(default_factory=dict)
     outline_bbox_mil: tuple[float, float, float, float] | None = None
 
 

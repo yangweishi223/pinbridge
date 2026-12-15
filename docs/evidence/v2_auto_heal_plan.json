@@ -1,0 +1,160 @@
+{
+  "project_name": "PinBridge_V2_LiveShowcase",
+  "action_count": 7,
+  "unique_lcsc_ids": [
+    "C14663",
+    "C23162",
+    "C25804",
+    "C7519"
+  ],
+  "basic_part_count": 3,
+  "extended_part_count": 1,
+  "basic_part_ratio_pct": 75.0,
+  "estimated_smt_fee_saved_cny": 60.0,
+  "summary": "计划自动补画 7 颗缺失外围器件（覆盖 4 种料号），其中立创 SMT 基础库 3/4（75%），预计节省换料费 ¥60。",
+  "actions": [
+    {
+      "action_id": "HEAL_I2C_PU_I2C1_SCL",
+      "finding_rule_id": "HW_I2C_NO_PULLUP",
+      "description": "为 I2C 总线 `I2C1_SCL` 补画 4.7kΩ 上拉电阻至 `3V3`（立创基础库 C23162）",
+      "designator": "R1",
+      "lcsc_id": "C23162",
+      "part_name": "0603WAF4701T5E",
+      "value": "4.7kΩ",
+      "footprint": "0603",
+      "jlcpcb_class": "Basic Part",
+      "x": 760.0,
+      "y": 640.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "I2C1_SCL"
+      },
+      "mcu_stub_pin": null
+    },
+    {
+      "action_id": "HEAL_I2C_PU_I2C1_SDA",
+      "finding_rule_id": "HW_I2C_NO_PULLUP",
+      "description": "为 I2C 总线 `I2C1_SDA` 补画 4.7kΩ 上拉电阻至 `3V3`（立创基础库 C23162）",
+      "designator": "R2",
+      "lcsc_id": "C23162",
+      "part_name": "0603WAF4701T5E",
+      "value": "4.7kΩ",
+      "footprint": "0603",
+      "jlcpcb_class": "Basic Part",
+      "x": 760.0,
+      "y": 568.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "I2C1_SDA"
+      },
+      "mcu_stub_pin": null
+    },
+    {
+      "action_id": "HEAL_BOOT0_PULLDOWN",
+      "finding_rule_id": "HW_BOOT0_FLOATING",
+      "description": "为 BOOT0 引脚补画 10kΩ 下拉电阻至 `GND`（立创基础库 C25804）",
+      "designator": "R3",
+      "lcsc_id": "C25804",
+      "part_name": "0603WAF1002T5E",
+      "value": "10kΩ",
+      "footprint": "0603",
+      "jlcpcb_class": "Basic Part",
+      "x": 760.0,
+      "y": 496.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "BOOT0",
+        "2": "GND"
+      },
+      "mcu_stub_pin": {
+        "x1": 605.0,
+        "y1": 495.0,
+        "x2": 635.0,
+        "y2": 495.0,
+        "net": "BOOT0"
+      }
+    },
+    {
+      "action_id": "HEAL_DECOUPLE_CAP_1",
+      "finding_rule_id": "HW_DECOUPLING_INSUFFICIENT",
+      "description": "补画第 1/3 颗 VDD 去耦电容 100nF（`3V3`-`GND`，立创基础库 C14663）",
+      "designator": "C2",
+      "lcsc_id": "C14663",
+      "part_name": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "footprint": "0603",
+      "jlcpcb_class": "Basic Part",
+      "x": 760.0,
+      "y": 424.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "mcu_stub_pin": null
+    },
+    {
+      "action_id": "HEAL_DECOUPLE_CAP_2",
+      "finding_rule_id": "HW_DECOUPLING_INSUFFICIENT",
+      "description": "补画第 2/3 颗 VDD 去耦电容 100nF（`3V3`-`GND`，立创基础库 C14663）",
+      "designator": "C3",
+      "lcsc_id": "C14663",
+      "part_name": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "footprint": "0603",
+      "jlcpcb_class": "Basic Part",
+      "x": 760.0,
+      "y": 352.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "mcu_stub_pin": null
+    },
+    {
+      "action_id": "HEAL_DECOUPLE_CAP_3",
+      "finding_rule_id": "HW_DECOUPLING_INSUFFICIENT",
+      "description": "补画第 3/3 颗 VDD 去耦电容 100nF（`3V3`-`GND`，立创基础库 C14663）",
+      "designator": "C4",
+      "lcsc_id": "C14663",
+      "part_name": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "footprint": "0603",
+      "jlcpcb_class": "Basic Part",
+      "x": 970.0,
+      "y": 640.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "mcu_stub_pin": null
+    },
+    {
+      "action_id": "HEAL_USB_ESD",
+      "finding_rule_id": "HW_USB_NO_ESD",
+      "description": "为 `USB_DP`/`USB_DM` 补画 USBLC6-2SC6 静电保护芯片（立创料号 C7519）",
+      "designator": "D1",
+      "lcsc_id": "C7519",
+      "part_name": "USBLC6-2SC6",
+      "value": "USBLC6-2SC6",
+      "footprint": "SOT-23-6",
+      "jlcpcb_class": "Extended Part",
+      "x": 970.0,
+      "y": 510.0,
+      "rotation": 0,
+      "pin_nets": {
+        "1": "USB_DM",
+        "2": "GND",
+        "3": "USB_DP",
+        "4": "USB_DP",
+        "5": "3V3",
+        "6": "USB_DM"
+      },
+      "mcu_stub_pin": null
+    }
+  ]
+}

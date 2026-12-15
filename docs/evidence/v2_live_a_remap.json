@@ -1,0 +1,585 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "appliedCount": 6,
+    "applied": [
+      {
+        "net": "I2C1_SCL",
+        "oldPin": "PB6",
+        "newPin": "PB10",
+        "x": 435,
+        "y": 335,
+        "wireOk": true
+      },
+      {
+        "net": "I2C1_SDA",
+        "oldPin": "PB7",
+        "newPin": "PB11",
+        "x": 435,
+        "y": 325,
+        "wireOk": true
+      },
+      {
+        "net": "SPI1_MOSI",
+        "oldPin": "PA7",
+        "newPin": "PB15",
+        "x": 605,
+        "y": 335,
+        "wireOk": true
+      },
+      {
+        "net": "SPI1_SCK",
+        "oldPin": "PA5",
+        "newPin": "PB13",
+        "x": 605,
+        "y": 315,
+        "wireOk": true
+      },
+      {
+        "net": "UART1_RX",
+        "oldPin": "PA10",
+        "newPin": "PB7",
+        "x": 605,
+        "y": 485,
+        "wireOk": true
+      },
+      {
+        "net": "UART1_TX",
+        "oldPin": "PA9",
+        "newPin": "PB6",
+        "x": 605,
+        "y": 475,
+        "wireOk": true
+      }
+    ],
+    "beforeRatlineTotal": 16,
+    "afterRatlineTotal": 16,
+    "beforeRatlines": [
+      {
+        "primitiveId": "rate4d0bcd9baf50064e111e4d0bcd9baf50064e112",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e111",
+        "endId": "e4d0bcd9baf50064e112",
+        "start": {
+          "x": 365.53000000000003,
+          "y": -646.32
+        },
+        "end": {
+          "x": 385.21000000000004,
+          "y": -646.32
+        },
+        "length": 19.679999999999964,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e139e4d0bcd9baf50064e138",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e139",
+        "endId": "e4d0bcd9baf50064e138",
+        "start": {
+          "x": 227.73000000000002,
+          "y": -311.68
+        },
+        "end": {
+          "x": 247.42000000000002,
+          "y": -311.68
+        },
+        "length": 19.689999999999976,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e126e4d0bcd9baf50064e127",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e126",
+        "endId": "e4d0bcd9baf50064e127",
+        "start": {
+          "x": 503.32,
+          "y": -390.42
+        },
+        "end": {
+          "x": 503.32,
+          "y": -370.73
+        },
+        "length": 19.690000000000012,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e151e4d0bcd9baf50064e150",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e151",
+        "endId": "e4d0bcd9baf50064e150",
+        "start": {
+          "x": 168.68,
+          "y": -587.27
+        },
+        "end": {
+          "x": 168.68,
+          "y": -567.5799999999999
+        },
+        "length": 19.690000000000012,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat34ebc1c07040de70e1534ebc1c07040de70e14",
+        "net": "3V3",
+        "startId": "34ebc1c07040de70e15",
+        "endId": "34ebc1c07040de70e14",
+        "start": {
+          "x": 152.44,
+          "y": -260
+        },
+        "end": {
+          "x": 207.56,
+          "y": -260
+        },
+        "length": 55.120000000000005,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat34ebc1c07040de70e14e4d0bcd9baf50064e139",
+        "net": "3V3",
+        "startId": "34ebc1c07040de70e14",
+        "endId": "e4d0bcd9baf50064e139",
+        "start": {
+          "x": 207.56,
+          "y": -260
+        },
+        "end": {
+          "x": 227.73000000000002,
+          "y": -311.68
+        },
+        "length": 55.476583348292095,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e151e4d0bcd9baf50064e104",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e151",
+        "endId": "e4d0bcd9baf50064e104",
+        "start": {
+          "x": 168.68,
+          "y": -587.27
+        },
+        "end": {
+          "x": 227.73000000000002,
+          "y": -646.32
+        },
+        "length": 83.50931085813133,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e104e4d0bcd9baf50064e111",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e104",
+        "endId": "e4d0bcd9baf50064e111",
+        "start": {
+          "x": 227.73000000000002,
+          "y": -646.32
+        },
+        "end": {
+          "x": 365.53000000000003,
+          "y": -646.32
+        },
+        "length": 137.8,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e150e4d0bcd9baf50064e139",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e150",
+        "endId": "e4d0bcd9baf50064e139",
+        "start": {
+          "x": 168.68,
+          "y": -567.5799999999999
+        },
+        "end": {
+          "x": 227.73000000000002,
+          "y": -311.68
+        },
+        "length": 262.62466087555447,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e138e4d0bcd9baf50064e127",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e138",
+        "endId": "e4d0bcd9baf50064e127",
+        "start": {
+          "x": 247.42000000000002,
+          "y": -311.68
+        },
+        "end": {
+          "x": 503.32,
+          "y": -370.73
+        },
+        "length": 262.6246608755545,
+        "locked": false
+      },
+      {
+        "primitiveId": "ratc121e9f006feb1e0e10e4d0bcd9baf50064e133",
+        "net": "UART1_TX",
+        "startId": "c121e9f006feb1e0e10",
+        "endId": "e4d0bcd9baf50064e133",
+        "start": {
+          "x": -30,
+          "y": -479
+        },
+        "end": {
+          "x": 345.84000000000003,
+          "y": -311.68
+        },
+        "length": 411.402100140483,
+        "locked": false
+      },
+      {
+        "primitiveId": "ratc121e9f006feb1e0e11e4d0bcd9baf50064e134",
+        "net": "UART1_RX",
+        "startId": "c121e9f006feb1e0e11",
+        "endId": "e4d0bcd9baf50064e134",
+        "start": {
+          "x": 70,
+          "y": -479
+        },
+        "end": {
+          "x": 326.15999999999997,
+          "y": -311.68
+        },
+        "length": 305.9639325149289,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e1455c76f60f8238867ce10",
+        "net": "I2C1_SCL",
+        "startId": "e4d0bcd9baf50064e145",
+        "endId": "5c76f60f8238867ce10",
+        "start": {
+          "x": 168.68,
+          "y": -469.15999999999997
+        },
+        "end": {
+          "x": 650,
+          "y": -420
+        },
+        "length": 483.8239845232974,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e1465c76f60f8238867ce11",
+        "net": "I2C1_SDA",
+        "startId": "e4d0bcd9baf50064e146",
+        "endId": "5c76f60f8238867ce11",
+        "start": {
+          "x": 168.68,
+          "y": -488.84000000000003
+        },
+        "end": {
+          "x": 750,
+          "y": -420
+        },
+        "length": 585.3818309445553,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat8c5da8a9167e4e81e10e4d0bcd9baf50064e118",
+        "net": "SPI1_SCK",
+        "startId": "8c5da8a9167e4e81e10",
+        "endId": "e4d0bcd9baf50064e118",
+        "start": {
+          "x": 405,
+          "y": -170
+        },
+        "end": {
+          "x": 503.32,
+          "y": -547.9
+        },
+        "length": 390.48077084537715,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat8c5da8a9167e4e81e11e4d0bcd9baf50064e120",
+        "net": "SPI1_MOSI",
+        "startId": "8c5da8a9167e4e81e11",
+        "endId": "e4d0bcd9baf50064e120",
+        "start": {
+          "x": 405,
+          "y": -70
+        },
+        "end": {
+          "x": 503.32,
+          "y": -508.53000000000003
+        },
+        "length": 449.4167145311799,
+        "locked": false
+      }
+    ],
+    "afterRatlines": [
+      {
+        "primitiveId": "rate4d0bcd9baf50064e1298c5da8a9167e4e81e10",
+        "net": "SPI1_SCK",
+        "startId": "e4d0bcd9baf50064e129",
+        "endId": "8c5da8a9167e4e81e10",
+        "start": {
+          "x": 424.58,
+          "y": -311.68
+        },
+        "end": {
+          "x": 405,
+          "y": -170
+        },
+        "length": 143.0265667629619,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e1318c5da8a9167e4e81e11",
+        "net": "SPI1_MOSI",
+        "startId": "e4d0bcd9baf50064e131",
+        "endId": "8c5da8a9167e4e81e11",
+        "start": {
+          "x": 385.21000000000004,
+          "y": -311.68
+        },
+        "end": {
+          "x": 405,
+          "y": -70
+        },
+        "length": 242.4888997459471,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e1245c76f60f8238867ce10",
+        "net": "I2C1_SCL",
+        "startId": "e4d0bcd9baf50064e124",
+        "endId": "5c76f60f8238867ce10",
+        "start": {
+          "x": 503.32,
+          "y": -429.78999999999996
+        },
+        "end": {
+          "x": 650,
+          "y": -420
+        },
+        "length": 147.0063485023691,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e1255c76f60f8238867ce11",
+        "net": "I2C1_SDA",
+        "startId": "e4d0bcd9baf50064e125",
+        "endId": "5c76f60f8238867ce11",
+        "start": {
+          "x": 503.32,
+          "y": -410.09999999999997
+        },
+        "end": {
+          "x": 750,
+          "y": -420
+        },
+        "length": 246.87857825254906,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e145c121e9f006feb1e0e10",
+        "net": "UART1_TX",
+        "startId": "e4d0bcd9baf50064e145",
+        "endId": "c121e9f006feb1e0e10",
+        "start": {
+          "x": 168.68,
+          "y": -469.15999999999997
+        },
+        "end": {
+          "x": -30,
+          "y": -479
+        },
+        "length": 198.92352299313427,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e146c121e9f006feb1e0e11",
+        "net": "UART1_RX",
+        "startId": "e4d0bcd9baf50064e146",
+        "endId": "c121e9f006feb1e0e11",
+        "start": {
+          "x": 168.68,
+          "y": -488.84000000000003
+        },
+        "end": {
+          "x": 70,
+          "y": -479
+        },
+        "length": 99.16939043878412,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e111e4d0bcd9baf50064e112",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e111",
+        "endId": "e4d0bcd9baf50064e112",
+        "start": {
+          "x": 365.53000000000003,
+          "y": -646.32
+        },
+        "end": {
+          "x": 385.21000000000004,
+          "y": -646.32
+        },
+        "length": 19.679999999999964,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e139e4d0bcd9baf50064e138",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e139",
+        "endId": "e4d0bcd9baf50064e138",
+        "start": {
+          "x": 227.73000000000002,
+          "y": -311.68
+        },
+        "end": {
+          "x": 247.42000000000002,
+          "y": -311.68
+        },
+        "length": 19.689999999999976,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e126e4d0bcd9baf50064e127",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e126",
+        "endId": "e4d0bcd9baf50064e127",
+        "start": {
+          "x": 503.32,
+          "y": -390.42
+        },
+        "end": {
+          "x": 503.32,
+          "y": -370.73
+        },
+        "length": 19.690000000000012,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e151e4d0bcd9baf50064e150",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e151",
+        "endId": "e4d0bcd9baf50064e150",
+        "start": {
+          "x": 168.68,
+          "y": -587.27
+        },
+        "end": {
+          "x": 168.68,
+          "y": -567.5799999999999
+        },
+        "length": 19.690000000000012,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat34ebc1c07040de70e1534ebc1c07040de70e14",
+        "net": "3V3",
+        "startId": "34ebc1c07040de70e15",
+        "endId": "34ebc1c07040de70e14",
+        "start": {
+          "x": 152.44,
+          "y": -260
+        },
+        "end": {
+          "x": 207.56,
+          "y": -260
+        },
+        "length": 55.120000000000005,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat34ebc1c07040de70e14e4d0bcd9baf50064e139",
+        "net": "3V3",
+        "startId": "34ebc1c07040de70e14",
+        "endId": "e4d0bcd9baf50064e139",
+        "start": {
+          "x": 207.56,
+          "y": -260
+        },
+        "end": {
+          "x": 227.73000000000002,
+          "y": -311.68
+        },
+        "length": 55.476583348292095,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e151e4d0bcd9baf50064e104",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e151",
+        "endId": "e4d0bcd9baf50064e104",
+        "start": {
+          "x": 168.68,
+          "y": -587.27
+        },
+        "end": {
+          "x": 227.73000000000002,
+          "y": -646.32
+        },
+        "length": 83.50931085813133,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e104e4d0bcd9baf50064e111",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e104",
+        "endId": "e4d0bcd9baf50064e111",
+        "start": {
+          "x": 227.73000000000002,
+          "y": -646.32
+        },
+        "end": {
+          "x": 365.53000000000003,
+          "y": -646.32
+        },
+        "length": 137.8,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e150e4d0bcd9baf50064e139",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e150",
+        "endId": "e4d0bcd9baf50064e139",
+        "start": {
+          "x": 168.68,
+          "y": -567.5799999999999
+        },
+        "end": {
+          "x": 227.73000000000002,
+          "y": -311.68
+        },
+        "length": 262.62466087555447,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate4d0bcd9baf50064e138e4d0bcd9baf50064e127",
+        "net": "3V3",
+        "startId": "e4d0bcd9baf50064e138",
+        "endId": "e4d0bcd9baf50064e127",
+        "start": {
+          "x": 247.42000000000002,
+          "y": -311.68
+        },
+        "end": {
+          "x": 503.32,
+          "y": -370.73
+        },
+        "length": 262.6246608755545,
+        "locked": false
+      }
+    ],
+    "beforePng": {
+      "path": "D:/JLCProject/projects/PinBridge_V2_LiveShowcase/v2_ratnest_before.png",
+      "bytes": 98226
+    },
+    "afterPng": {
+      "path": "D:/JLCProject/projects/PinBridge_V2_LiveShowcase/v2_ratnest_after.png",
+      "bytes": 55798
+    }
+  },
+  "logs": [],
+  "durationMs": 17895
+}

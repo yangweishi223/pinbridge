@@ -213,7 +213,11 @@ def _derive_pcb_rules(project: Eprj3Project, mcu: McuConfig | None) -> PcbRulePl
     return PcbRulePlan(net_classes=net_classes, diff_pairs=diff_pairs)
 
 
-def run_audit(project: Eprj3Project, mcu: McuConfig | None = None) -> AuditReport:
+def run_audit(
+    project: Eprj3Project,
+    mcu: McuConfig | None = None,
+    rule_packs: list[Any] | None = None,
+) -> AuditReport:
     mcu_comp = find_primary_mcu(project, mcu)
     findings: list[AuditFinding] = []
     sync_actions: list[SyncAction] = []
@@ -395,10 +399,13 @@ def run_audit(project: Eprj3Project, mcu: McuConfig | None = None) -> AuditRepor
     # Suite 3: 8 Deterministic MCU Hardware Health Checks
     # ------------------------------------------------------------------
     if mcu_comp:
-        # Helper: components attached to a given net
+        # Helper: components attached to a given net (preserve un-annotated duplicate designators like R?)
         def comps_on_net(net: str) -> list[SchComponent]:
-            des_set = {d for d, _, _ in project.net_to_pins.get(net, [])}
-            return [comp_by_des[d] for d in des_set if d in comp_by_des]
+            return [
+                c
+                for c in project.components
+                if not c.is_net_flag and any(p.net_name == net for p in c.pins)
+            ]
 
         # 3.1 BOOT0 / NRST strap check
         for special_pin, kind in (("BOOT0", "pulldown"), ("NRST", "reset")):
@@ -645,6 +652,13 @@ def run_audit(project: Eprj3Project, mcu: McuConfig | None = None) -> AuditRepor
                     page_path=c.page_path,
                 )
             )
+
+    # Suite 4: Dynamic Compiled Datasheet Rule Packs (Direction D)
+    if rule_packs:
+        from pinbridge.datasheet_compiler import evaluate_rule_pack
+
+        for pack in rule_packs:
+            findings.extend(evaluate_rule_pack(project, pack))
 
     pcb_rules = _derive_pcb_rules(project, mcu)
     sev_counts = {

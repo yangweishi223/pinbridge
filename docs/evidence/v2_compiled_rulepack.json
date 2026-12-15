@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "chip_name": "STM32F103C8T6",
+  "source_path": "D:\\pinbridge\\examples\\datasheets\\STM32F103_Peripheral_Design_Note.pdf",
+  "aliases": [
+    "STM32F103C8T6"
+  ],
+  "vdd_nominal_v": 3.3,
+  "max_io_voltage_v": 3.6,
+  "five_v_tolerant": false,
+  "min_decoupling_caps": 4,
+  "decoupling_values": [
+    "100nF",
+    "1uF"
+  ],
+  "required_pullup_buses": [
+    {
+      "bus": "I2C",
+      "net_patterns": [
+        "SCL",
+        "SDA",
+        "I2C"
+      ],
+      "recommended_value": "4.7kohm",
+      "lcsc_basic_part": "C23162"
+    }
+  ],
+  "required_strap_pins": [
+    {
+      "pin": "BOOT0",
+      "mode": "pulldown",
+      "recommended_value": "10k",
+      "lcsc_basic_part": "C25804"
+    },
+    {
+      "pin": "NRST",
+      "mode": "pullup_rc",
+      "recommended_value": "10k+100nF",
+      "lcsc_basic_part": "C25804"
+    }
+  ],
+  "required_esd_buses": [
+    {
+      "bus": "USB",
+      "net_patterns": [
+        "USB_DP",
+        "USB_DM",
+        "USB_D+",
+        "USB_D-"
+      ],
+      "recommended_part": "USBLC6-2SC6 (C7519)"
+    }
+  ],
+  "diff_impedance_rules": [
+    {
+      "bus": "USB",
+      "target_ohm": 90
+    },
+    {
+      "bus": "CAN",
+      "target_ohm": 120
+    }
+  ],
+  "provenance_quotes": [
+    {
+      "rule": "VOLTAGE_RANGE",
+      "quote": "Supply Voltage VDD: 2.0V to 3.6V. Logic Input Max I/O: 3.6V (ADC inputs not 5V-tolerant)."
+    },
+    {
+      "rule": "MAX_IO_VOLTAGE",
+      "quote": "Supply Voltage VDD: 2.0V to 3.6V. Logic Input Max I/O: 3.6V (ADC inputs not 5V-tolerant)."
+    },
+    {
+      "rule": "DECOUPLING",
+      "quote": "Decoupling: Place 4 x 100nF ceramic bypass capacitors plus 1uF bulk cap close to VDD/VDDA pins."
+    },
+    {
+      "rule": "I2C_PULLUP",
+      "quote": "I2C Bus: I2C1_SCL and I2C1_SDA are open-drain lines requiring external 4.7kohm pull-up resistors to 3.3V."
+    },
+    {
+      "rule": "STRAP_BOOT0",
+      "quote": "Boot and Reset Straps: BOOT0 must be pulled down via 10k resistor to GND; NRST needs 100nF filter cap."
+    },
+    {
+      "rule": "STRAP_NRST",
+      "quote": "Boot and Reset Straps: BOOT0 must be pulled down via 10k resistor to GND; NRST needs 100nF filter cap."
+    },
+    {
+      "rule": "USB_ESD_DIFF90",
+      "quote": "USB Full-Speed: Route USB_DP and USB_DM as 90 ohm differential pair with USBLC6-2SC6 ESD protection."
+    },
+    {
+      "rule": "CAN_DIFF120",
+      "quote": "CAN Bus: Route CANH and CANL as 120 ohm differential pair with 120 ohm termination resistor."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "ok": true,
+  "value": {
+    "ok": true,
+    "placedCount": 7,
+    "placed": [
+      {
+        "actionId": "HEAL_I2C_PU_I2C1_SCL",
+        "lcscId": "C23162",
+        "designator": "R1",
+        "livePartClass": "Basic Part",
+        "stubOk": null,
+        "wiredPins": [
+          {
+            "pinNum": "2",
+            "net": "I2C1_SCL",
+            "ok": true
+          },
+          {
+            "pinNum": "1",
+            "net": "3V3",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "actionId": "HEAL_I2C_PU_I2C1_SDA",
+        "lcscId": "C23162",
+        "designator": "R2",
+        "livePartClass": "Basic Part",
+        "stubOk": null,
+        "wiredPins": [
+          {
+            "pinNum": "2",
+            "net": "I2C1_SDA",
+            "ok": true
+          },
+          {
+            "pinNum": "1",
+            "net": "3V3",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "actionId": "HEAL_BOOT0_PULLDOWN",
+        "lcscId": "C25804",
+        "designator": "R3",
+        "livePartClass": "Basic Part",
+        "stubOk": true,
+        "wiredPins": [
+          {
+            "pinNum": "2",
+            "net": "GND",
+            "ok": true
+          },
+          {
+            "pinNum": "1",
+            "net": "BOOT0",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "actionId": "HEAL_DECOUPLE_CAP_1",
+        "lcscId": "C14663",
+        "designator": "C2",
+        "livePartClass": "Basic Part",
+        "stubOk": null,
+        "wiredPins": [
+          {
+            "pinNum": "1",
+            "net": "3V3",
+            "ok": true
+          },
+          {
+            "pinNum": "2",
+            "net": "GND",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "actionId": "HEAL_DECOUPLE_CAP_2",
+        "lcscId": "C14663",
+        "designator": "C3",
+        "livePartClass": "Basic Part",
+        "stubOk": null,
+        "wiredPins": [
+          {
+            "pinNum": "1",
+            "net": "3V3",
+            "ok": true
+          },
+          {
+            "pinNum": "2",
+            "net": "GND",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "actionId": "HEAL_DECOUPLE_CAP_3",
+        "lcscId": "C14663",
+        "designator": "C4",
+        "livePartClass": "Basic Part",
+        "stubOk": null,
+        "wiredPins": [
+          {
+            "pinNum": "1",
+            "net": "3V3",
+            "ok": true
+          },
+          {
+            "pinNum": "2",
+            "net": "GND",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "actionId": "HEAL_USB_ESD",
+        "lcscId": "C7519",
+        "designator": "D1",
+        "livePartClass": "Extended Part",
+        "stubOk": null,
+        "wiredPins": [
+          {
+            "pinNum": "1",
+            "net": "USB_DM",
+            "ok": true
+          },
+          {
+            "pinNum": "2",
+            "net": "GND",
+            "ok": true
+          },
+          {
+            "pinNum": "3",
+            "net": "USB_DP",
+            "ok": true
+          },
+          {
+            "pinNum": "4",
+            "net": "USB_DP",
+            "ok": true
+          },
+          {
+            "pinNum": "5",
+            "net": "3V3",
+            "ok": true
+          },
+          {
+            "pinNum": "6",
+            "net": "USB_DM",
+            "ok": true
+          }
+        ],
+        "ok": true
+      }
+    ],
+    "schDrcErrorCount": 0,
+    "schDrcTotalCount": 18,
+    "exportedPng": {
+      "path": "D:/JLCProject/projects/PinBridge_V2_LiveShowcase/v2_after_auto_heal.png",
+      "bytes": 102005
+    }
+  },
+  "logs": [],
+  "durationMs": 8199
+}

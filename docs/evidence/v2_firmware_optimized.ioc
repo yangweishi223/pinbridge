@@ -1,0 +1,34 @@
+#MicroXplorer Configuration settings - do not modify
+Mcu.Family=STM32F1
+Mcu.Name=STM32F103C(8-B)Tx
+Mcu.Package=LQFP48
+Mcu.UserName=STM32F103C8T6
+PA0.Signal=ADC1_IN0
+PA0.GPIO_Label=ADC_TEMP
+PA11.Signal=USB_DM
+PA11.GPIO_Label=USB_DM
+PA12.Signal=USB_DP
+PA12.GPIO_Label=USB_DP
+PA13.Signal=SYS_JTMS-SWDIO
+PA13.GPIO_Label=SWDIO
+PA14.Signal=SYS_JTCK-SWCLK
+PA14.GPIO_Label=SWCLK
+# --- PinBridge PCB-Aware Co-Solver Remaps ---
+PB10.Signal=I2C2_SCL
+PB10.GPIO_Label=I2C1_SCL
+# RemapNote.PB10=切换至 I2C2 (PB10/PB11，芯片底侧)
+PB11.Signal=I2C2_SDA
+PB11.GPIO_Label=I2C1_SDA
+# RemapNote.PB11=切换至 I2C2 (PB10/PB11，芯片底侧)
+PB15.Signal=SPI2_MOSI
+PB15.GPIO_Label=SPI1_MOSI
+# RemapNote.PB15=切换至 SPI2 (PB13/PB14/PB15，芯片右侧下方)
+PB13.Signal=SPI2_SCK
+PB13.GPIO_Label=SPI1_SCK
+# RemapNote.PB13=切换至 SPI2 (PB13/PB14/PB15，芯片右侧下方)
+PB7.Signal=USART1_RX
+PB7.GPIO_Label=UART1_RX
+# RemapNote.PB7=开启 AFIO_MAPR.USART1_REMAP=1 (PB6/PB7)
+PB6.Signal=USART1_TX
+PB6.GPIO_Label=UART1_TX
+# RemapNote.PB6=开启 AFIO_MAPR.USART1_REMAP=1 (PB6/PB7)

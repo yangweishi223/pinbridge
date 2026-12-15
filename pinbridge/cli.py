@@ -8,14 +8,29 @@ from pathlib import Path
 from typing import Any
 
 from pinbridge.audit_engine import run_audit
+from pinbridge.auto_heal import build_auto_heal_js, build_auto_heal_plan
+from pinbridge.datasheet_compiler import (
+    compile_datasheet_to_rule_pack,
+    evaluate_rule_pack,
+    load_rule_pack,
+    save_rule_pack,
+)
 from pinbridge.eda_scripts import (
     build_indicator_markers_js,
     build_pcb_drc_rules_js,
     build_sync_net_labels_js,
 )
 from pinbridge.eprj3_parser import load_eprj3_project, patch_esch2_net_labels
+from pinbridge.jlc_stackup import JLC_STACKUPS, analyze_jlc_dfm, apply_jlc_stackup_to_pcb_rules
 from pinbridge.lceda_cli import LcedaCli, LcedaCliError
 from pinbridge.mcu_parsers import load_mcu_config
+from pinbridge.pin_solver import (
+    build_apply_pin_remap_js,
+    generate_firmware_c_header,
+    patch_stm32_ioc_file,
+    render_ratnest_comparison_svg,
+    solve_optimal_pinmux,
+)
 from pinbridge.report import render_markdown_report
 
 
@@ -82,7 +97,8 @@ def cmd_validate(args: argparse.Namespace) -> int:
 def cmd_audit(args: argparse.Namespace) -> int:
     project = load_eprj3_project(args.project)
     mcu = load_mcu_config(args.mcu) if args.mcu else None
-    report = run_audit(project, mcu)
+    packs = [load_rule_pack(rp) for rp in (args.rule_pack or [])]
+    report = run_audit(project, mcu, rule_packs=packs or None)
     md = render_markdown_report(report)
 
     if args.json_out:
@@ -210,6 +226,83 @@ def cmd_eda_script(args: argparse.Namespace) -> int:
     return 0 if result["ok"] else 1
 
 
+def cmd_solve_pins(args: argparse.Namespace) -> int:
+    project = load_eprj3_project(args.project)
+    mcu = load_mcu_config(args.mcu) if args.mcu else None
+    solved = solve_optimal_pinmux(project, mcu)
+    out: dict[str, Any] = solved.to_dict()
+    if args.out_dir:
+        od = Path(args.out_dir)
+        od.mkdir(parents=True, exist_ok=True)
+        (od / "pin_solve.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        (od / "ratnest_before_after.svg").write_text(render_ratnest_comparison_svg(solved), encoding="utf-8")
+        (od / "pinbridge_pins.h").write_text(generate_firmware_c_header(solved), encoding="utf-8")
+        (od / "apply_pin_remap.js").write_text(build_apply_pin_remap_js(project, solved), encoding="utf-8")
+        if args.mcu and Path(args.mcu).suffix.lower() == ".ioc":
+            patch_stm32_ioc_file(args.mcu, solved, od / f"{Path(args.mcu).stem}_optimized.ioc")
+        out["artifacts_dir"] = str(od)
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if solved.ok else 1
+
+
+def cmd_auto_heal(args: argparse.Namespace) -> int:
+    project = load_eprj3_project(args.project)
+    mcu = load_mcu_config(args.mcu) if args.mcu else None
+    report = run_audit(project, mcu)
+    plan = build_auto_heal_plan(project, report)
+    js_code = build_auto_heal_js(plan)
+    out: dict[str, Any] = plan.to_dict()
+    if args.out_dir:
+        od = Path(args.out_dir)
+        od.mkdir(parents=True, exist_ok=True)
+        (od / "auto_heal_plan.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        (od / "04_auto_heal.js").write_text(js_code, encoding="utf-8")
+        out["artifacts_dir"] = str(od)
+    if args.live and plan.actions:
+        cli = LcedaCli(args.lceda_exe)
+        op = cli.open_session(project.eprj3_file, headless=True)
+        if op.get("ok"):
+            sid = op["value"]["sessionId"]
+            try:
+                out["live_result"] = cli.invoke_js(sid, js_code, timeout_ms=90000)
+            finally:
+                cli.close_session(sid, destroy=True)
+        else:
+            out["live_result"] = op
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_stackup_dfm(args: argparse.Namespace) -> int:
+    project = load_eprj3_project(args.project)
+    mcu = load_mcu_config(args.mcu) if args.mcu else None
+    report = run_audit(project, mcu)
+    stackup_plan = apply_jlc_stackup_to_pcb_rules(
+        report.pcb_rules,
+        stackup_id=args.stackup,
+        high_current_a=args.high_current_a,
+        logic_current_a=args.logic_current_a,
+    )
+    dfm = analyze_jlc_dfm(project, report, stackup_id=args.stackup)
+    out = {"ok": dfm["ok"], "stackup_plan": stackup_plan, "dfm": dfm}
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0 if dfm["ok"] else 1
+
+
+def cmd_compile_datasheet(args: argparse.Namespace) -> int:
+    pack = compile_datasheet_to_rule_pack(args.source, chip_name=args.chip)
+    if args.out:
+        save_rule_pack(pack, args.out)
+    out: dict[str, Any] = {"ok": True, "rule_pack": pack.to_dict()}
+    if args.audit_project:
+        proj = load_eprj3_project(args.audit_project)
+        ds_findings = evaluate_rule_pack(proj, pack)
+        out["audit_findings_count"] = len(ds_findings)
+        out["audit_findings"] = [f.to_dict() for f in ds_findings]
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_mcp(args: argparse.Namespace) -> int:
     from pinbridge.mcp_server import run_stdio_server
 
@@ -236,6 +329,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp_aud = sub.add_parser("audit", help="执行软硬引脚协同审计 + 硬件体检 + PCB 规则推导")
     sp_aud.add_argument("project", help=".eprj3 工程目录或索引文件路径")
     sp_aud.add_argument("--mcu", default=None, help="固件引脚配置文件 (.ioc / .syscfg / .json)")
+    sp_aud.add_argument("--rule-pack", action="append", default=None, help="附加由数据手册编译的 JSON 规则包（可多次指定）")
     sp_aud.add_argument("--format", choices=["md", "json"], default="md", help="终端输出格式")
     sp_aud.add_argument("--json-out", default=None, help="保存 JSON 报告路径")
     sp_aud.add_argument("--md-out", default=None, help="保存 Markdown 报告路径")
@@ -256,6 +350,34 @@ def build_parser() -> argparse.ArgumentParser:
     sp_js.add_argument("--live", action="store_true", help="同时连接本机半离线/离线客户端直接执行")
     sp_js.add_argument("--headless", action="store_true", help="--live 时采用无头模式打开会话")
     sp_js.set_defaults(func=cmd_eda_script)
+
+    sp_solve = sub.add_parser("solve-pins", help="方向A：PCB 飞线驱动的软硬双向 MCU 引脚最优重映射求解")
+    sp_solve.add_argument("project", help=".eprj3 工程目录")
+    sp_solve.add_argument("--mcu", default=None, help="固件引脚配置文件 (.ioc / .syscfg)")
+    sp_solve.add_argument("--out-dir", default=None, help="输出飞线对比 SVG、pinbridge_pins.h、优化 .ioc 与重映射 JS")
+    sp_solve.set_defaults(func=cmd_solve_pins)
+
+    sp_heal = sub.add_parser("auto-heal", help="方向B：按立创 SMT 基础库生成/执行原理图缺件自动补画")
+    sp_heal.add_argument("project", help=".eprj3 工程目录")
+    sp_heal.add_argument("--mcu", default=None, help="固件引脚配置文件 (.ioc / .syscfg)")
+    sp_heal.add_argument("--out-dir", default=None, help="输出补画方案与 04_auto_heal.js")
+    sp_heal.add_argument("--live", action="store_true", help="直接连接本机半离线客户端在原理图画布放件连线")
+    sp_heal.set_defaults(func=cmd_auto_heal)
+
+    sp_dfm = sub.add_parser("stackup-dfm", help="方向C：嘉立创标准叠层阻抗联动、IPC-2152 载流计算与 DFM 预检")
+    sp_dfm.add_argument("project", help=".eprj3 工程目录")
+    sp_dfm.add_argument("--mcu", default=None, help="固件引脚配置文件 (.ioc / .syscfg)")
+    sp_dfm.add_argument("--stackup", choices=sorted(JLC_STACKUPS.keys()), default="JLC04161H-7628", help="嘉立创叠层型号")
+    sp_dfm.add_argument("--high-current-a", type=float, default=2.5, help="大电流电源网络估算电流(A)")
+    sp_dfm.add_argument("--logic-current-a", type=float, default=0.8, help="逻辑电源网络估算电流(A)")
+    sp_dfm.set_defaults(func=cmd_stackup_dfm)
+
+    sp_ds = sub.add_parser("compile-datasheet", help="方向D：从芯片数据手册 PDF/文本自动编译可执行规则包")
+    sp_ds.add_argument("source", help="芯片数据手册 .pdf 或 .txt/.md 路径")
+    sp_ds.add_argument("--chip", default=None, help="显式指定芯片型号")
+    sp_ds.add_argument("--out", default=None, help="输出规则包 JSON 路径")
+    sp_ds.add_argument("--audit-project", default=None, help="编译后立即在指定 .eprj3 工程上执行检验")
+    sp_ds.set_defaults(func=cmd_compile_datasheet)
 
     sp_mcp = sub.add_parser("mcp", help="启动标准 JSON-RPC 2.0 stdio MCP 服务器")
     sp_mcp.set_defaults(func=cmd_mcp)

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="530" viewBox="0 0 1020 530" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<rect width="1020" height="530" fill="#020617"/>
+<text x="20" y="32" fill="#f8fafc" font-size="17" font-weight="700">PinBridge Co-Solver: STM32F103C8T6 软硬双向引脚重映射前后 PCB 飞线对比</text>
+<text x="20" y="54" fill="#94a3b8" font-size="12">共优化 6 个引脚映射：PCB 飞线交叉数 5 -> 0（降幅 100.0%），总飞线长度 2626.5 -> 1077.5 mil（缩短 59.0%）。</text>
+<rect x="20" y="68" width="480" height="420" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="36" y="94" fill="#f8fafc" font-size="14" font-weight="700">优化前（初始固件引脚分配）</text>
+<text x="36" y="114" fill="#f87171" font-size="12" font-weight="600">交叉数: 5 | 总飞线长: 2626.5 mil</text>
+<rect x="173.2" y="249.0" width="153.7" height="112.9" rx="4" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+<text x="250.0" y="309.4" text-anchor="middle" fill="#fde047" font-size="12" font-weight="700">U1</text>
+<line x1="180.6" y1="321.8" x2="380.3" y2="301.4" stroke="#ef4444" stroke-width="2.4" stroke-opacity="0.9"/>
+<circle cx="180.6" cy="321.8" r="3.5" fill="#38bdf8"/>
+<circle cx="380.3" cy="301.4" r="4.5" fill="#f59e0b"/>
+<text x="386.3" y="304.4" fill="#cbd5e1" font-size="10">H2:I2C1_SCL</text>
+<text x="280.4" y="308.6" fill="#94a3b8" font-size="9">PB6</text>
+<line x1="180.6" y1="330.0" x2="421.8" y2="301.4" stroke="#ef4444" stroke-width="2.4" stroke-opacity="0.9"/>
+<circle cx="180.6" cy="330.0" r="3.5" fill="#38bdf8"/>
+<circle cx="421.8" cy="301.4" r="4.5" fill="#f59e0b"/>
+<text x="427.8" y="304.4" fill="#cbd5e1" font-size="10">H2:I2C1_SDA</text>
+<text x="301.2" y="312.7" fill="#94a3b8" font-size="9">PB7</text>
+<line x1="319.5" y1="338.1" x2="278.7" y2="156.2" stroke="#ef4444" stroke-width="2.4" stroke-opacity="0.9"/>
+<circle cx="319.5" cy="338.1" r="3.5" fill="#38bdf8"/>
+<circle cx="278.7" cy="156.2" r="4.5" fill="#f59e0b"/>
+<text x="284.7" y="159.2" fill="#cbd5e1" font-size="10">H3:SPI1_MOSI</text>
+<text x="299.1" y="244.2" fill="#94a3b8" font-size="9">PA7</text>
+<line x1="319.5" y1="354.5" x2="278.7" y2="197.7" stroke="#ef4444" stroke-width="2.4" stroke-opacity="0.9"/>
+<circle cx="319.5" cy="354.5" r="3.5" fill="#38bdf8"/>
+<circle cx="278.7" cy="197.7" r="4.5" fill="#f59e0b"/>
+<text x="284.7" y="200.7" fill="#cbd5e1" font-size="10">H3:SPI1_SCK</text>
+<text x="299.1" y="273.1" fill="#94a3b8" font-size="9">PA5</text>
+<line x1="246.0" y1="256.5" x2="139.7" y2="325.9" stroke="#ef4444" stroke-width="2.4" stroke-opacity="0.9"/>
+<circle cx="246.0" cy="256.5" r="3.5" fill="#38bdf8"/>
+<circle cx="139.7" cy="325.9" r="4.5" fill="#f59e0b"/>
+<text x="145.7" y="328.9" fill="#cbd5e1" font-size="10">H1:UART1_RX</text>
+<text x="192.8" y="288.2" fill="#94a3b8" font-size="9">PA10</text>
+<line x1="254.1" y1="256.5" x2="98.2" y2="325.9" stroke="#ef4444" stroke-width="2.4" stroke-opacity="0.9"/>
+<circle cx="254.1" cy="256.5" r="3.5" fill="#38bdf8"/>
+<circle cx="98.2" cy="325.9" r="4.5" fill="#f59e0b"/>
+<text x="104.2" y="328.9" fill="#cbd5e1" font-size="10">H1:UART1_TX</text>
+<text x="176.2" y="288.2" fill="#94a3b8" font-size="9">PA9</text>
+<rect x="520" y="68" width="480" height="420" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="94" fill="#f8fafc" font-size="14" font-weight="700">优化后（PinBridge AF 约束求解）</text>
+<text x="536" y="114" fill="#4ade80" font-size="12" font-weight="600">交叉数: 0 | 总飞线长: 1077.5 mil</text>
+<rect x="673.2" y="249.0" width="153.7" height="88.4" rx="4" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+<text x="750.0" y="297.2" text-anchor="middle" fill="#fde047" font-size="12" font-weight="700">U1</text>
+<line x1="819.5" y1="305.5" x2="880.3" y2="301.4" stroke="#22c55e" stroke-width="2.0" stroke-opacity="0.9"/>
+<circle cx="819.5" cy="305.5" r="3.5" fill="#38bdf8"/>
+<circle cx="880.3" cy="301.4" r="4.5" fill="#f59e0b"/>
+<text x="886.3" y="304.4" fill="#cbd5e1" font-size="10">H2:I2C1_SCL</text>
+<text x="849.9" y="300.4" fill="#94a3b8" font-size="9">PB10</text>
+<line x1="819.5" y1="297.3" x2="921.8" y2="301.4" stroke="#22c55e" stroke-width="2.0" stroke-opacity="0.9"/>
+<circle cx="819.5" cy="297.3" r="3.5" fill="#38bdf8"/>
+<circle cx="921.8" cy="301.4" r="4.5" fill="#f59e0b"/>
+<text x="927.8" y="304.4" fill="#cbd5e1" font-size="10">H2:I2C1_SDA</text>
+<text x="870.6" y="296.4" fill="#94a3b8" font-size="9">PB11</text>
+<line x1="770.5" y1="256.5" x2="778.7" y2="156.2" stroke="#22c55e" stroke-width="2.0" stroke-opacity="0.9"/>
+<circle cx="770.5" cy="256.5" r="3.5" fill="#38bdf8"/>
+<circle cx="778.7" cy="156.2" r="4.5" fill="#f59e0b"/>
+<text x="784.7" y="159.2" fill="#cbd5e1" font-size="10">H3:SPI1_MOSI</text>
+<text x="774.6" y="203.3" fill="#94a3b8" font-size="9">PB15</text>
+<line x1="786.8" y1="256.5" x2="778.7" y2="197.7" stroke="#22c55e" stroke-width="2.0" stroke-opacity="0.9"/>
+<circle cx="786.8" cy="256.5" r="3.5" fill="#38bdf8"/>
+<circle cx="778.7" cy="197.7" r="4.5" fill="#f59e0b"/>
+<text x="784.7" y="200.7" fill="#cbd5e1" font-size="10">H3:SPI1_SCK</text>
+<text x="782.8" y="224.1" fill="#94a3b8" font-size="9">PB13</text>
+<line x1="680.6" y1="330.0" x2="639.7" y2="325.9" stroke="#22c55e" stroke-width="2.0" stroke-opacity="0.9"/>
+<circle cx="680.6" cy="330.0" r="3.5" fill="#38bdf8"/>
+<circle cx="639.7" cy="325.9" r="4.5" fill="#f59e0b"/>
+<text x="645.7" y="328.9" fill="#cbd5e1" font-size="10">H1:UART1_RX</text>
+<text x="660.2" y="324.9" fill="#94a3b8" font-size="9">PB7</text>
+<line x1="680.6" y1="321.8" x2="598.2" y2="325.9" stroke="#22c55e" stroke-width="2.0" stroke-opacity="0.9"/>
+<circle cx="680.6" cy="321.8" r="3.5" fill="#38bdf8"/>
+<circle cx="598.2" cy="325.9" r="4.5" fill="#f59e0b"/>
+<text x="604.2" y="328.9" fill="#cbd5e1" font-size="10">H1:UART1_TX</text>
+<text x="639.4" y="320.9" fill="#94a3b8" font-size="9">PB6</text>
+<text x="20" y="514" fill="#64748b" font-size="11">红线 = 存在几何交叉的飞线 | 绿线 = 无交叉直连飞线 | 蓝点 = MCU 焊盘 | 橙点 = 外设连接器焊盘</text>
+</svg>
